@@ -2,20 +2,22 @@
   <defs>
     <path id="mint-leaf" d="M0 0 L12 -8 L12 -18 L22 -28 L20 -40 L27 -52 L22 -64 L24 -76 L14 -86 L10 -100 L0 -118 L-10 -100 L-14 -86 L-24 -76 L-22 -64 L-27 -52 L-20 -40 L-22 -28 L-12 -18 L-12 -8 Z"/>
   </defs>
-  <path d="M150 190 L150 100" fill="none" stroke="#4f8658" stroke-width="6" stroke-linecap="round"/>
-  <g stroke-linejoin="round">
-    <g transform="translate(150 164) rotate(-52) scale(0.9)">
-      <use href="#mint-leaf" fill="#6aa06f" stroke="#6aa06f" stroke-width="3"/>
-      <path d="M0 -6 L0 -100" fill="none" stroke="#4f8658" stroke-width="4" stroke-linecap="round"/>
-    </g>
-    <g transform="translate(150 164) rotate(52) scale(0.9)">
-      <use href="#mint-leaf" fill="#7fb083" stroke="#7fb083" stroke-width="3"/>
-      <path d="M0 -6 L0 -100" fill="none" stroke="#4f8658" stroke-width="4" stroke-linecap="round"/>
-    </g>
-    <g transform="translate(150 128) scale(0.95)">
-      <use href="#mint-leaf" fill="#93c797" stroke="#93c797" stroke-width="3"/>
-      <path d="M0 -6 L0 -104" fill="none" stroke="#4f8658" stroke-width="4" stroke-linecap="round"/>
-      <path d="M-9 -50 C-9 -70 -6 -86 -2 -96" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+  <g transform="translate(150 100) scale(0.8714) translate(-150.1 -103.0)">
+    <path d="M150 190 L150 100" fill="none" stroke="#4f8658" stroke-width="6" stroke-linecap="round"/>
+    <g stroke-linejoin="round">
+      <g transform="translate(150 164) rotate(-52) scale(0.9)">
+        <use href="#mint-leaf" fill="#6aa06f" stroke="#6aa06f" stroke-width="3"/>
+        <path d="M0 -6 L0 -100" fill="none" stroke="#4f8658" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(150 164) rotate(52) scale(0.9)">
+        <use href="#mint-leaf" fill="#7fb083" stroke="#7fb083" stroke-width="3"/>
+        <path d="M0 -6 L0 -100" fill="none" stroke="#4f8658" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(150 128) scale(0.95)">
+        <use href="#mint-leaf" fill="#93c797" stroke="#93c797" stroke-width="3"/>
+        <path d="M0 -6 L0 -104" fill="none" stroke="#4f8658" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-9 -50 C-9 -70 -6 -86 -2 -96" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+      </g>
     </g>
   </g>
 </svg>

@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Drop of moisturising gel">
-  <path d="M150 14 C150 14 84 98 84 134 a66 62 0 0 0 132 0 C216 98 150 14 150 14 Z" fill="#c9d6e3"/>
-  <path d="M120 112 q-12 24 2 46" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  <g transform="translate(150 100) scale(0.9341) translate(-150.0 -105.0)">
+    <path d="M150 14 C150 14 84 98 84 134 a66 62 0 0 0 132 0 C216 98 150 14 150 14 Z" fill="#c9d6e3"/>
+    <path d="M120 112 q-12 24 2 46" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  </g>
 </svg>
