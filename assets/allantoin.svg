@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Mound of white allantoin powder">
-  <g transform="translate(150 100) scale(1.0608) translate(-150.0 -119.0)">
+  <g transform="translate(150 100) scale(0.9844) translate(-150.0 -119.0)">
     <ellipse cx="150" cy="168" rx="96" ry="14" fill="#dfe6ee"/>
     <path d="M62 168 C70 150 100 142 118 120 C132 100 140 70 150 56 C160 70 168 100 182 120 C200 142 230 150 238 168 Z" fill="#ebe5d9"/>
     <path d="M150 56 C160 70 168 100 182 120 C200 142 230 150 238 168 L176 168 C180 140 168 100 150 56 Z" fill="#d6cdbb"/>
