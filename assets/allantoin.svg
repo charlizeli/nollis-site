@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Comfrey leaf">
+  <path d="M150 176 C150 150 150 120 150 96" fill="none" stroke="#6f8f5a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M150 24 C206 56 224 112 150 168 C76 112 94 56 150 24 Z" fill="#8fb27a"/>
+  <path d="M150 168 L150 52" fill="none" stroke="#6f8f5a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M150 96 L176 76 M150 124 L180 102 M150 96 L124 76 M150 124 L120 102" fill="none" stroke="#6f8f5a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M112 100 C110 80 122 62 136 50" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+</svg>

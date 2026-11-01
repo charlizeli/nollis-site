@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Mint leaves">
+  <path d="M150 180 C150 160 148 140 142 120" fill="none" stroke="#5b8a5a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M146 130 C100 130 66 104 62 60 C110 56 148 84 146 130 Z" fill="#7fb083"/>
+  <path d="M146 130 C196 126 232 98 236 52 C186 50 146 80 146 130 Z" fill="#6aa06f"/>
+  <path d="M142 120 C124 80 140 44 150 24 C176 52 170 94 142 120 Z" fill="#8fc293"/>
+  <path d="M146 130 L78 74 M146 130 L220 66 M142 120 L150 44" fill="none" stroke="#5b8a5a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M142 70 C142 56 146 46 152 38" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+</svg>

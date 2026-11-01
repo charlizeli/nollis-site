@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Chunks of activated charcoal">
+  <g stroke-linejoin="round" stroke-width="8">
+    <path d="M96 150 L112 98 L158 84 L196 112 L186 156 L132 164 Z" fill="#2f353d" stroke="#2f353d"/>
+    <path d="M158 84 L196 112 L186 156 L160 124 Z" fill="#232830" stroke="#232830"/>
+    <path d="M192 170 L200 142 L232 138 L246 160 L222 176 Z" fill="#3a424b" stroke="#3a424b"/>
+    <path d="M54 166 L64 142 L92 136 L108 156 L88 172 Z" fill="#3a424b" stroke="#3a424b"/>
+  </g>
+  <path d="M120 112 q-8 18 2 36" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+  <g fill="#3a424b">
+    <circle cx="40" cy="122" r="5"/>
+    <circle cx="264" cy="128" r="6"/>
+    <circle cx="218" cy="100" r="4"/>
+  </g>
+</svg>
