@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Comfrey leaf">
-  <path d="M150 176 C150 150 150 120 150 96" fill="none" stroke="#6f8f5a" stroke-width="6" stroke-linecap="round"/>
-  <path d="M150 24 C206 56 224 112 150 168 C76 112 94 56 150 24 Z" fill="#8fb27a"/>
-  <path d="M150 168 L150 52" fill="none" stroke="#6f8f5a" stroke-width="6" stroke-linecap="round"/>
-  <path d="M150 96 L176 76 M150 124 L180 102 M150 96 L124 76 M150 124 L120 102" fill="none" stroke="#6f8f5a" stroke-width="4" stroke-linecap="round"/>
-  <path d="M112 100 C110 80 122 62 136 50" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Mound of white allantoin powder">
+  <ellipse cx="150" cy="168" rx="96" ry="14" fill="#dfe6ee"/>
+  <path d="M62 168 C70 150 100 142 118 120 C132 100 140 70 150 56 C160 70 168 100 182 120 C200 142 230 150 238 168 Z" fill="#ebe5d9"/>
+  <path d="M150 56 C160 70 168 100 182 120 C200 142 230 150 238 168 L176 168 C180 140 168 100 150 56 Z" fill="#d6cdbb"/>
+  <path d="M114 128 C124 112 132 94 140 78" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <g fill="#c9d6e3">
+    <path d="M60 110 l7 -10 l7 10 l-7 10 Z"/>
+    <path d="M232 92 l6 -9 l6 9 l-6 9 Z"/>
+    <circle cx="86" cy="76" r="5"/>
+    <circle cx="214" cy="130" r="5"/>
+  </g>
 </svg>
