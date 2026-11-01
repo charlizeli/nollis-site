@@ -1,8 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Mint leaves">
-  <path d="M150 180 C150 160 148 140 142 120" fill="none" stroke="#5b8a5a" stroke-width="6" stroke-linecap="round"/>
-  <path d="M146 130 C100 130 66 104 62 60 C110 56 148 84 146 130 Z" fill="#7fb083"/>
-  <path d="M146 130 C196 126 232 98 236 52 C186 50 146 80 146 130 Z" fill="#6aa06f"/>
-  <path d="M142 120 C124 80 140 44 150 24 C176 52 170 94 142 120 Z" fill="#8fc293"/>
-  <path d="M146 130 L78 74 M146 130 L220 66 M142 120 L150 44" fill="none" stroke="#5b8a5a" stroke-width="4" stroke-linecap="round"/>
-  <path d="M142 70 C142 56 146 46 152 38" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Sprig of fresh mint leaves">
+  <defs>
+    <path id="mint-leaf" d="M0 0 L12 -8 L12 -18 L22 -28 L20 -40 L27 -52 L22 -64 L24 -76 L14 -86 L10 -100 L0 -118 L-10 -100 L-14 -86 L-24 -76 L-22 -64 L-27 -52 L-20 -40 L-22 -28 L-12 -18 L-12 -8 Z"/>
+  </defs>
+  <path d="M150 190 L150 100" fill="none" stroke="#4f8658" stroke-width="6" stroke-linecap="round"/>
+  <g stroke-linejoin="round">
+    <g transform="translate(150 164) rotate(-52) scale(0.9)">
+      <use href="#mint-leaf" fill="#6aa06f" stroke="#6aa06f" stroke-width="3"/>
+      <path d="M0 -6 L0 -100" fill="none" stroke="#4f8658" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(150 164) rotate(52) scale(0.9)">
+      <use href="#mint-leaf" fill="#7fb083" stroke="#7fb083" stroke-width="3"/>
+      <path d="M0 -6 L0 -100" fill="none" stroke="#4f8658" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(150 128) scale(0.95)">
+      <use href="#mint-leaf" fill="#93c797" stroke="#93c797" stroke-width="3"/>
+      <path d="M0 -6 L0 -104" fill="none" stroke="#4f8658" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-9 -50 C-9 -70 -6 -86 -2 -96" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+    </g>
+  </g>
 </svg>
