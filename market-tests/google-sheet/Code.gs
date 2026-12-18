@@ -7,6 +7,9 @@
  */
 var SHEET = 'Responses';
 var SUMMARY = 'Summary';
+var WAITLIST = 'Waitlist';
+var WAITLIST_HEADERS = ['Signed up', 'Email', 'First name', 'Product page'];
+var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 var PRODUCTS = { 'scalp-balance': 'Scalp balance', 'conditioner': 'Conditioner' };
 var HEADERS = ['ID', 'Product', 'First answered', 'Last updated', 'Answer', 'Finished', 'Comment'];
 var MAX_COMMENT = 500;
@@ -25,6 +28,8 @@ function setup() {
   sheet.setColumnWidth(3, 130);
   sheet.setColumnWidth(4, 130);
   sheet.setColumnWidth(7, 420);
+
+  waitlistSheet(ss);
 
   var sum = ss.getSheetByName(SUMMARY) || ss.insertSheet(SUMMARY);
   sum.clear();
@@ -53,6 +58,24 @@ function setup() {
   sum.setColumnWidths(1, 5, 140);
 }
 
+// The waitlist is kept on its own tab, apart from the answers, so feedback
+// stays anonymous. Created on first use if setup() was run before it existed.
+function waitlistSheet(ss) {
+  var sheet = ss.getSheetByName(WAITLIST);
+  if (!sheet) {
+    sheet = ss.insertSheet(WAITLIST);
+    sheet.getRange(1, 1, 1, WAITLIST_HEADERS.length).setValues([WAITLIST_HEADERS]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    sheet.getRange('B:D').setNumberFormat('@');
+    sheet.getRange('A:A').setNumberFormat('yyyy-mm-dd hh:mm');
+    sheet.setColumnWidth(1, 130);
+    sheet.setColumnWidth(2, 260);
+    sheet.setColumnWidth(3, 160);
+    sheet.setColumnWidth(4, 130);
+  }
+  return sheet;
+}
+
 function doGet() {
   return ContentService.createTextOutput('nollis feedback endpoint is running');
 }
@@ -62,6 +85,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     var data = JSON.parse(e.postData.contents);
+    if (data.type === 'waitlist') return addToWaitlist(data);
     var product = PRODUCTS[data.page];
     var answer = data.choice === 'yes' ? 'Would buy' : data.choice === 'no' ? 'Would not buy' : null;
     var id = String(data.id || '');
@@ -89,6 +113,22 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function addToWaitlist(data) {
+  var product = PRODUCTS[data.page];
+  var email = String(data.email || '').trim();
+  var name = String(data.name || '').trim().slice(0, 60);
+  if (!product || email.length > 254 || !EMAIL_RE.test(email)) return reply({ ok: false });
+  var sheet = waitlistSheet(SpreadsheetApp.getActiveSpreadsheet());
+  // one row per address: a repeat only fills in a missing first name
+  var hit = sheet.getRange('B:B').createTextFinder(email).matchEntireCell(true).matchCase(false).findNext();
+  if (hit) {
+    if (name) sheet.getRange(hit.getRow(), 3).setValue(name);
+  } else {
+    sheet.appendRow([new Date(), email, name, product]);
+  }
+  return reply({ ok: true });
 }
 
 function reply(obj) {

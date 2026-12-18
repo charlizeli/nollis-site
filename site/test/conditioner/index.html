@@ -320,6 +320,18 @@
         <div class="feedback-thanks" id="feedback-thanks" tabindex="-1" hidden>
           <h3>Thank you</h3>
           <p>Your feedback has been sent.</p>
+          <form class="waitlist" id="waitlist-form" novalidate hidden>
+            <h4>Want to hear when nollis launches?</h4>
+            <p class="waitlist-note">Join the email waitlist. We'll only email you about the launch, and you can unsubscribe any time.</p>
+            <label class="feedback-label" for="waitlist-name">First name <span class="feedback-optional">(optional)</span></label>
+            <input type="text" id="waitlist-name" name="name" maxlength="60" autocomplete="given-name">
+            <label class="feedback-label" for="waitlist-email">Email</label>
+            <input type="email" id="waitlist-email" name="email" maxlength="254" autocomplete="email" inputmode="email" required>
+            <div class="waitlist-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <p class="feedback-error" id="waitlist-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-navy feedback-submit" id="waitlist-submit">Join the waitlist</button>
+          </form>
+          <p class="waitlist-done" id="waitlist-done" role="status" tabindex="-1" hidden>You're on the list. We'll email you when nollis launches.</p>
           <button type="button" class="feedback-again" id="feedback-again">Send another response</button>
         </div>
       </div>

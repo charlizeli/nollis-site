@@ -23,12 +23,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(os.path.dirname(HERE), 'site')
 DATA = os.path.join(HERE, 'data')
 LOG = os.path.join(DATA, 'feedback.jsonl')
+WAITLIST = os.path.join(DATA, 'waitlist.jsonl')
 PAGES = {'scalp-balance': 'Scalp balance', 'conditioner': 'Conditioner'}
 # never served to browsers, whatever ends up in site/
 HIDDEN = ('data', 'server.py', '__pycache__')
 MAX_BODY = 4096
 MAX_COMMENT = 500
 ID_RE = re.compile(r'^[0-9a-f]{16}$')
+EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+MAX_EMAIL = 254
+MAX_NAME = 60
 lock = threading.Lock()
 
 
@@ -51,6 +55,37 @@ def upsert(rid, page, choice, comment, sent):
                 f.write(json.dumps(r, ensure_ascii=False) + '\n')
         os.replace(tmp, LOG)
         return row['id']
+
+
+def add_waitlist(email, name, page):
+    """Add an email to the launch waitlist. Kept apart from the answers so
+    feedback stays anonymous; one row per email address."""
+    now = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    with lock:
+        os.makedirs(DATA, exist_ok=True)
+        rows = load_waitlist()
+        row = next((r for r in rows if r['email'].lower() == email.lower()), None)
+        if row is None:
+            rows.append({'email': email, 'name': name, 'page': page, 'time': now})
+        elif name:
+            row['name'] = name
+        tmp = WAITLIST + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + '\n')
+        os.replace(tmp, WAITLIST)
+
+
+def load_waitlist():
+    rows = []
+    if os.path.exists(WAITLIST):
+        with open(WAITLIST, encoding='utf-8') as f:
+            for line in f:
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:
+                    pass
+    return rows
 
 
 def load_rows():
@@ -224,6 +259,7 @@ def results_page(show, page):
     </table></div>
   </section>
   <a class="res-export" href="/results.csv">Download all responses (CSV)</a>
+  <a class="res-export" href="/waitlist.csv">Download waitlist (CSV), {len(load_waitlist())} signed up</a>
 </main>
 </body>
 </html>"""
@@ -232,6 +268,17 @@ def results_page(show, page):
 def csv_safe(value):
     # stop spreadsheet apps from running a comment as a formula
     return "'" + value if value[:1] in ('=', '+', '-', '@', '\t', '\r') else value
+
+
+def waitlist_csv():
+    out = io.StringIO()
+    w = csv.writer(out)
+    w.writerow(['date', 'time', 'email', 'first name', 'product page'])
+    for r in sorted(load_waitlist(), key=lambda r: r['time']):
+        when = local_time(r['time'])
+        w.writerow([when.strftime('%Y-%m-%d'), when.strftime('%H:%M'), csv_safe(r['email']),
+                    csv_safe(r.get('name', '')), r.get('page', '')])
+    return out.getvalue()
 
 
 def results_csv():
@@ -258,6 +305,20 @@ class Handler(SimpleHTTPRequestHandler):
             if length <= 0 or length > MAX_BODY:
                 raise ValueError('bad length')
             data = json.loads(self.rfile.read(length))
+            if not isinstance(data, dict):
+                raise ValueError('bad body')
+            if data.get('type') == 'waitlist':
+                email = data.get('email')
+                name = data.get('name', '')
+                if (not isinstance(email, str) or not isinstance(name, str)
+                        or data.get('page') not in PAGES):
+                    raise ValueError('bad fields')
+                email = email.strip()
+                if len(email) > MAX_EMAIL or not EMAIL_RE.match(email):
+                    raise ValueError('bad email')
+                add_waitlist(email, name.strip()[:MAX_NAME], data['page'])
+                self.send_body('{"ok": true}', 'application/json')
+                return
             choice = data.get('choice')
             comment = data.get('comment', '')
             if choice not in ('yes', 'no') or not isinstance(comment, str):
@@ -291,7 +352,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parts = urlsplit(self.path)
-        if parts.path in ('/results', '/results.csv'):
+        if parts.path in ('/results', '/results.csv', '/waitlist.csv'):
             # results are for the site owner: only from this computer
             if self.client_address[0] not in ('127.0.0.1', '::1'):
                 self.send_error(404)
@@ -301,6 +362,8 @@ class Handler(SimpleHTTPRequestHandler):
                 show = query.get('show', ['all'])[0]
                 page = query.get('page', ['all'])[0]
                 self.send_body(results_page(show, page), 'text/html; charset=utf-8')
+            elif parts.path == '/waitlist.csv':
+                self.send_body(waitlist_csv(), 'text/csv; charset=utf-8')
             else:
                 self.send_body(results_csv(), 'text/csv; charset=utf-8')
             return

@@ -138,6 +138,29 @@
 }
 .feedback-again:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
+/* email waitlist, shown on the thank-you screen */
+.waitlist { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(74, 106, 140, 0.25); }
+.waitlist h4 { font-size: 16px; margin-bottom: 6px; color: var(--ink); }
+.waitlist .waitlist-note { font-size: 14px; margin-bottom: 16px; }
+.waitlist .feedback-label { margin-top: 16px; margin-bottom: 6px; }
+.waitlist input[type="text"],
+.waitlist input[type="email"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  height: 48px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1.5px solid rgba(74, 106, 140, 0.35);
+  border-radius: 6px;
+  padding: 0 12px;
+}
+.waitlist input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.waitlist-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.feedback-thanks .waitlist-done { margin-top: 24px; color: var(--ink); font-weight: 700; }
+
 @media (max-width: 860px) {
   .feedback { padding: 64px 0; }
   .feedback-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
