@@ -42,7 +42,9 @@ python3 market-tests/server.py 8814
 - http://localhost:8814/test/conditioner/
 - http://localhost:8814/results (only opens from this computer)
 
-Run this way, test answers are saved in `market-tests/data/feedback.jsonl`.
+Run this way, test answers are saved in `market-tests/data/feedback.jsonl` and
+waitlist sign-ups in `market-tests/data/waitlist.jsonl` (download it at
+http://localhost:8814/waitlist.csv).
 
 ## Published test pages
 

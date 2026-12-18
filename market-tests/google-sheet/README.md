@@ -11,8 +11,8 @@ This is a one-time setup, about five minutes.
 3. Delete what is in the editor and paste in the whole of `Code.gs` from this folder. Click Save.
 4. In the function dropdown at the top choose **setup** and click **Run**.
    Google asks you to authorise the script: choose your account, then
-   Advanced → Go to (project name) → Allow. Two tabs, `Responses` and
-   `Summary`, appear in the sheet.
+   Advanced → Go to (project name) → Allow. Three tabs, `Responses`,
+   `Waitlist` and `Summary`, appear in the sheet.
 5. Click **Deploy → New deployment**. Click the cog next to "Select type" and
    choose **Web app**. Set:
    - Execute as: **Me**
@@ -22,6 +22,11 @@ This is a one-time setup, about five minutes.
 6. Open `site/test/config.js`, paste the URL between the quotes, commit and push.
 
 ## Good to know
+
+- The email waitlist (shown only to people who say they would buy) is saved on the
+  `Waitlist` tab, separate from the answers, so feedback stays anonymous. One row per
+  email address. These are personal details: keep the sheet private and only email
+  people about the launch.
 
 - Anyone who has the web app URL can send answers to the sheet. It is visible in the
   page source, so treat the sheet as open to junk entries and delete any you spot.

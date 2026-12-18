@@ -14,6 +14,11 @@
   const PAGE = form.dataset.page;
   const SENT_KEY = 'nollis-feedback-sent-' + PAGE;
   const ID_KEY = 'nollis-feedback-id-' + PAGE;
+  const JOINED_KEY = 'nollis-waitlist-joined';
+  const wForm = document.getElementById('waitlist-form');
+  const wDone = document.getElementById('waitlist-done');
+  const wError = document.getElementById('waitlist-error');
+  const wSubmit = document.getElementById('waitlist-submit');
   const LOCAL = ['localhost', '127.0.0.1', '[::1]'].indexOf(location.hostname) !== -1;
   const ENDPOINT = LOCAL ? '/feedback' : (window.NOLLIS_SHEET_URL || '');
   const PROMPTS = {
@@ -78,11 +83,21 @@
     return queue;
   }
 
-  function showThanks() {
+  // The waitlist is offered only to people who said they would buy it, and
+  // only until they have joined. It is saved apart from their answer.
+  function showWaitlist(choice) {
+    const joined = !!read(JOINED_KEY);
+    wForm.hidden = choice !== 'yes' || joined;
+    wDone.hidden = !(choice === 'yes' && joined);
+  }
+
+  function showThanks(choice) {
     form.hidden = true;
     thanks.hidden = false;
+    showWaitlist(choice);
   }
-  if (read(SENT_KEY)) showThanks();
+  // the sent flag stores the answer ("yes" or "no")
+  if (read(SENT_KEY)) showThanks(read(SENT_KEY));
 
   function fail(msg) {
     error.textContent = msg;
@@ -124,12 +139,50 @@
     if (!form.elements.choice.value) { fail('Please choose whether you would buy it.'); return; }
     submit.disabled = true;
     save(true).then(function () {
-      write(SENT_KEY, '1');
-      showThanks();
+      write(SENT_KEY, form.elements.choice.value);
+      showThanks(form.elements.choice.value);
       thanks.focus();
     }).catch(function () {
       submit.disabled = false;
       fail('Sorry, that did not send. Please try again.');
+    });
+  });
+
+  wForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    wError.hidden = true;
+    const email = wForm.elements.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      wError.textContent = 'Please enter a valid email address.';
+      wError.hidden = false;
+      wForm.elements.email.focus();
+      return;
+    }
+    // hidden field that only bots fill in: pretend it worked, send nothing
+    if (wForm.elements.website.value) { write(JOINED_KEY, '1'); showWaitlist('yes'); return; }
+    if (!ENDPOINT) {
+      wError.textContent = 'Sorry, that did not send. Please try again.';
+      wError.hidden = false;
+      return;
+    }
+    const body = { type: 'waitlist', page: PAGE, email: email, name: wForm.elements.name.value.trim() };
+    const options = { method: 'POST', body: JSON.stringify(body) };
+    if (LOCAL) {
+      options.headers = { 'Content-Type': 'application/json' };
+    } else {
+      options.mode = 'no-cors';
+      options.headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+    }
+    wSubmit.disabled = true;
+    fetch(ENDPOINT, options).then(function (res) {
+      if (LOCAL && !res.ok) throw new Error('bad status');
+      write(JOINED_KEY, '1');
+      showWaitlist('yes');
+      wDone.focus();
+    }).catch(function () {
+      wSubmit.disabled = false;
+      wError.textContent = 'Sorry, that did not send. Please try again.';
+      wError.hidden = false;
     });
   });
 
@@ -143,6 +196,7 @@
     error.hidden = true;
     submit.disabled = false;
     thanks.hidden = true;
+    wSubmit.disabled = false;
     form.hidden = false;
     form.querySelector('input[name="choice"]').focus();
   });
