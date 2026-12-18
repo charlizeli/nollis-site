@@ -1,8 +1,9 @@
-"""Local server for the nollis market-test pages.
+"""Local server for the nollis site and its market-test pages.
 
-Serves the whole repo (so the test pages can load the shared css and images
-from site/), saves feedback posted to /feedback in data/feedback.jsonl, and
-shows the answers at /results (this computer only).
+Serves the site/ folder (landing page at /, test pages at /test/...), saves
+feedback posted to /feedback in data/feedback.jsonl, and shows the answers at
+/results (this computer only). Published test pages save to a Google Sheet
+instead; this server is for trying things out locally.
 Usage: python3 market-tests/server.py [port]
 """
 import csv
@@ -19,11 +20,11 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.path.join(os.path.dirname(HERE), 'site')
 DATA = os.path.join(HERE, 'data')
 LOG = os.path.join(DATA, 'feedback.jsonl')
 PAGES = {'scalp-balance': 'Scalp balance', 'conditioner': 'Conditioner'}
-# never served to browsers: server code, collected answers, dotfiles like .git
+# never served to browsers, whatever ends up in site/
 HIDDEN = ('data', 'server.py', '__pycache__')
 MAX_BODY = 4096
 MAX_COMMENT = 500
@@ -40,7 +41,7 @@ def upsert(rid, page, choice, comment, sent):
         rows = load_rows()
         row = next((r for r in rows if r.get('id') == rid), None) if rid else None
         if row is None:
-            row = {'id': secrets.token_hex(8), 'page': page, 'time': now, 'sent': False}
+            row = {'id': rid or secrets.token_hex(8), 'page': page, 'time': now, 'sent': False}
             rows.append(row)
         row.update(choice=choice, comment=comment, updated=now)
         row['sent'] = row['sent'] or sent
@@ -145,7 +146,7 @@ def results_page(show, page):
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="30">
 <title>nollis — feedback results</title>
-<link rel="stylesheet" href="/site/css/base.css">
+<link rel="stylesheet" href="/css/base.css">
 <style>
   body {{ background: var(--cream); color: var(--ink); }}
   .res {{ padding-top: 64px; padding-bottom: 96px; }}
@@ -302,11 +303,6 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_body(results_page(show, page), 'text/html; charset=utf-8')
             else:
                 self.send_body(results_csv(), 'text/csv; charset=utf-8')
-            return
-        if parts.path == '/':
-            self.send_response(302)
-            self.send_header('Location', '/market-tests/scalp-balance/')
-            self.end_headers()
             return
         rel = os.path.relpath(self.translate_path(self.path), ROOT)
         names = rel.split(os.sep)
