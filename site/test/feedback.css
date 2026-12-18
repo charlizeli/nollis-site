@@ -140,9 +140,9 @@
 
 /* email waitlist, shown on the thank-you screen */
 .waitlist { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(74, 106, 140, 0.25); }
-.waitlist h4 { font-size: 16px; margin-bottom: 6px; color: var(--ink); }
+.waitlist h4 { font-size: 16px; margin-bottom: 6px; }
 .waitlist .waitlist-note { font-size: 14px; margin-bottom: 16px; }
-.waitlist .feedback-label { margin-top: 16px; margin-bottom: 6px; }
+.waitlist .feedback-label { margin-top: 16px; margin-bottom: 6px; color: #56779D; }
 .waitlist input[type="text"],
 .waitlist input[type="email"] {
   display: block;
