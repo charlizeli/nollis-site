@@ -39,8 +39,8 @@ function setup() {
   var names = Object.keys(PRODUCTS).map(function (k) { return PRODUCTS[k]; });
   names.forEach(function (name, i) {
     var r = i + 2;
-    sum.getRange(r, 1, 1, 5).setFormulas([[
-      name,
+    sum.getRange(r, 1).setValue(name);
+    sum.getRange(r, 2, 1, 4).setFormulas([[
       '=COUNTIF(Responses!B:B,A' + r + ')',
       '=COUNTIFS(Responses!B:B,A' + r + ',Responses!E:E,"Would buy")',
       '=COUNTIFS(Responses!B:B,A' + r + ',Responses!E:E,"Would not buy")',
@@ -48,13 +48,14 @@ function setup() {
     ]]);
   });
   var total = names.length + 2;
-  sum.getRange(total, 1, 1, 5).setFormulas([[
-    'All products',
+  sum.getRange(total, 1).setValue('All products');
+  sum.getRange(total, 2, 1, 4).setFormulas([[
     '=SUM(B2:B' + (total - 1) + ')',
     '=SUM(C2:C' + (total - 1) + ')',
     '=SUM(D2:D' + (total - 1) + ')',
     '=SUM(E2:E' + (total - 1) + ')'
-  ]]).setFontWeight('bold');
+  ]]);
+  sum.getRange(total, 1, 1, 5).setFontWeight('bold');
   sum.setColumnWidths(1, 5, 140);
 }
 

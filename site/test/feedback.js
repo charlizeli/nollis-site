@@ -165,7 +165,7 @@
       wError.hidden = false;
       return;
     }
-    const body = { type: 'waitlist', page: PAGE, email: email, name: wForm.elements.name.value.trim() };
+    const body = { type: 'waitlist', page: PAGE, email: email };
     const options = { method: 'POST', body: JSON.stringify(body) };
     if (LOCAL) {
       options.headers = { 'Content-Type': 'application/json' };
