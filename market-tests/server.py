@@ -340,12 +340,19 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def end_headers(self):
+        # always re-check with the server, so edits show up without a hard refresh
+        if not getattr(self, 'sent_cache_header', False):
+            self.send_header('Cache-Control', 'no-cache')
+        super().end_headers()
+
     def send_body(self, body, content_type):
         data = body.encode('utf-8')
         self.send_response(200)
         self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(len(data)))
         self.send_header('Cache-Control', 'no-store')
+        self.sent_cache_header = True
         self.end_headers()
         if self.command != 'HEAD':
             self.wfile.write(data)
