@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Glossy silky swirl">
   <g transform="translate(150 100) scale(0.9444) translate(-150.0 -139.2)">
-    <ellipse cx="150" cy="150" rx="104" ry="36" fill="#dfe6ee"/>
-    <path d="M70 146 C80 96 150 82 196 100 C236 116 222 150 180 150 C140 150 132 118 162 112" fill="none" stroke="#a9bccf" stroke-width="18" stroke-linecap="round"/>
+    <ellipse cx="150" cy="150" rx="104" ry="36" fill="#E8EBF0"/>
+    <path d="M70 146 C80 96 150 82 196 100 C236 116 222 150 180 150 C140 150 132 118 162 112" fill="none" stroke="#C0C8D6" stroke-width="18" stroke-linecap="round"/>
     <path d="M96 128 C110 108 140 100 168 104" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
   </g>
 </svg>
