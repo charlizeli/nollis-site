@@ -192,21 +192,21 @@ def results_page(show, page):
   .res-stat {{ background: #fff; border-radius: 10px; padding: 24px; min-width: 0; }}
   .res-num {{ font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--navy); line-height: 1.1; }}
   .res-label {{ color: var(--ink-muted); font-size: 14px; margin-top: 6px; }}
-  .res-bar {{ display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: rgba(86,119,157,0.15); margin-bottom: 8px; }}
+  .res-bar {{ display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: rgba(92,111,148,0.15); margin-bottom: 8px; }}
   .res-bar span {{ display: block; }}
   .res-bar .y {{ background: var(--navy); }}
-  .res-bar .n {{ background: rgba(86,119,157,0.45); }}
+  .res-bar .n {{ background: rgba(92,111,148,0.45); }}
   .res-legend {{ display: flex; gap: 24px; font-size: 14px; color: var(--ink-muted); margin-bottom: 8px; }}
   .res-legend .k::before {{ content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; }}
   .res-legend .y::before {{ background: var(--navy); }}
-  .res-legend .n::before {{ background: rgba(86,119,157,0.45); }}
+  .res-legend .n::before {{ background: rgba(92,111,148,0.45); }}
   .res-note {{ font-size: 14px; color: var(--ink-muted); margin-bottom: 48px; }}
   .res-head {{ display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }}
   .res-head h2 {{ font-size: 24px; }}
   .res-section {{ margin-bottom: 48px; }}
   .res-tabs {{ display: flex; gap: 8px; font-size: 14px; flex-wrap: wrap; }}
-  .res-tabs a {{ padding: 8px 14px; border-radius: 6px; border: 1.5px solid rgba(86,119,157,0.32); color: var(--ink); }}
-  .res-tabs a.res-on {{ border-color: var(--navy); background: rgba(86,119,157,0.18); font-weight: 700; }}
+  .res-tabs a {{ padding: 8px 14px; border-radius: 6px; border: 1.5px solid rgba(92,111,148,0.32); color: var(--ink); }}
+  .res-tabs a.res-on {{ border-color: var(--navy); background: rgba(92,111,148,0.18); font-weight: 700; }}
   .res-scroll {{ background: #fff; border-radius: 10px; overflow-x: auto; }}
   .res-table {{ width: 100%; border-collapse: collapse; font-size: 14px; }}
   .res-table th {{ text-align: left; font-weight: 700; color: var(--ink-muted); padding: 14px 20px; border-bottom: 1px solid var(--border); white-space: nowrap; }}
@@ -218,7 +218,7 @@ def results_page(show, page):
   .res-text {{ min-width: 220px; line-height: 1.6; overflow-wrap: anywhere; }}
   .res-edit {{ display: block; font-size: 13px; color: var(--ink-muted); margin-top: 4px; }}
   .res-none {{ color: var(--ink-muted); }}
-  .res-tag {{ font-size: 13px; padding: 4px 10px; border-radius: 4px; background: rgba(86,119,157,0.18); white-space: nowrap; }}
+  .res-tag {{ font-size: 13px; padding: 4px 10px; border-radius: 4px; background: rgba(92,111,148,0.18); white-space: nowrap; }}
   .res-tag.res-yes {{ background: var(--navy); color: #fff; }}
   .res-empty {{ color: var(--ink-muted); text-align: center; }}
   .res-export {{ display: inline-block; font-size: 14px; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }}
