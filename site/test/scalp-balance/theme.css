@@ -1,0 +1,29 @@
+/* Scalp balance test page only: swaps the brand blue (#56779D) for #5C6F94.
+   Loaded after base.css and feedback.css, so the other pages keep the original. */
+:root { --navy: #5C6F94; }
+
+/* places base.css sets the blue directly instead of through --navy */
+h1, h2, h3, h4,
+.header-inner .logo,
+.main-nav,
+.opposites-summary,
+.full-list summary,
+.faq-list summary,
+.range-link { color: #5C6F94; }
+.main-nav a:hover,
+.range-link:hover { color: var(--ink); }
+
+/* feedback form: the 18% / 28% tints of the same blue */
+.choice span {
+  background: rgba(92, 111, 148, 0.18);
+  border-color: rgba(92, 111, 148, 0.32);
+}
+.choice:hover span {
+  background: rgba(92, 111, 148, 0.28);
+  border-color: rgba(92, 111, 148, 0.55);
+}
+.choice input:checked + span {
+  background: rgba(92, 111, 148, 0.28);
+  border-color: var(--navy);
+}
+.waitlist .feedback-label { color: #5C6F94; }
