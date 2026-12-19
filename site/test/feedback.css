@@ -98,7 +98,7 @@
   font-size: 14px;
   color: var(--ink);
   background: #ffffff;
-  border: 1.5px solid rgba(74, 106, 140, 0.35);
+  border: 1.5px solid rgba(92, 111, 148, 0.35);
   border-radius: 6px;
   padding: 12px;
   resize: vertical;
@@ -139,7 +139,7 @@
 .feedback-again:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* email waitlist, shown on the thank-you screen */
-.waitlist { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(74, 106, 140, 0.25); }
+.waitlist { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(92, 111, 148, 0.25); }
 .waitlist h4 { font-size: 16px; margin-bottom: 6px; }
 .waitlist .waitlist-note { font-size: 14px; margin-bottom: 16px; }
 .waitlist .feedback-label { margin-top: 16px; margin-bottom: 6px; color: #5C6F94; }
@@ -153,7 +153,7 @@
   font-size: 14px;
   color: var(--ink);
   background: #ffffff;
-  border: 1.5px solid rgba(74, 106, 140, 0.35);
+  border: 1.5px solid rgba(92, 111, 148, 0.35);
   border-radius: 6px;
   padding: 0 12px;
 }

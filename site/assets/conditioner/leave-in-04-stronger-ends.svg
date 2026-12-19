@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="A strand with a split end beside a strong, sealed strand">
   <rect x="40" y="250" width="1120" height="310" fill="#E5DDD3"/>
-  <line x1="40" y1="250" x2="1160" y2="250" stroke="#315375" stroke-width="10"/>
+  <line x1="40" y1="250" x2="1160" y2="250" stroke="#5C6F94" stroke-width="10"/>
 
-  <path d="M248 250 L248 348 a72 62 0 0 0 144 0 L392 250" fill="none" stroke="#315375" stroke-width="10"/>
+  <path d="M248 250 L248 348 a72 62 0 0 0 144 0 L392 250" fill="none" stroke="#5C6F94" stroke-width="10"/>
   <path d="M320 250 C316 200 324 150 320 120" fill="none" stroke="#03101F" stroke-width="10"/>
   <path d="M320 122 C306 90 286 60 270 26" fill="none" stroke="#03101F" stroke-width="7" stroke-linecap="round"/>
   <path d="M320 122 C334 90 352 64 368 30" fill="none" stroke="#03101F" stroke-width="7" stroke-linecap="round"/>
 
-  <line x1="600" y1="20" x2="600" y2="560" stroke="#315375" stroke-width="8" stroke-dasharray="18 20" opacity="0.45"/>
+  <line x1="600" y1="20" x2="600" y2="560" stroke="#5C6F94" stroke-width="8" stroke-dasharray="18 20" opacity="0.45"/>
 
-  <path d="M808 250 L808 348 a72 62 0 0 0 144 0 L952 250" fill="none" stroke="#315375" stroke-width="10"/>
+  <path d="M808 250 L808 348 a72 62 0 0 0 144 0 L952 250" fill="none" stroke="#5C6F94" stroke-width="10"/>
   <path d="M880 250 C876 180 886 110 878 30" fill="none" stroke="#03101F" stroke-width="10" stroke-linecap="round"/>
 
-  <text x="320" y="530" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="64" fill="#315375">split</text>
-  <text x="880" y="530" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="64" fill="#315375">strong</text>
+  <text x="320" y="530" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="64" fill="#5C6F94">split</text>
+  <text x="880" y="530" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="64" fill="#5C6F94">strong</text>
 </svg>
