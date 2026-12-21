@@ -1,0 +1,11 @@
+/* Scalp balance test page only: cream wherever the shared styles use white.
+   Loaded after base.css and feedback.css, so the other pages keep white. */
+.opposites,
+.key-ingredients,
+.reviews,
+.feedback-form textarea,
+.waitlist input[type="email"] { background: var(--cream); }
+
+/* these cards are cream too, so they need an edge to stay visible */
+.ki-card,
+.review-card { border: 1px solid rgba(92, 111, 148, 0.18); }
