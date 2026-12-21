@@ -97,7 +97,7 @@
   font-family: var(--font-mono);
   font-size: 14px;
   color: var(--ink);
-  background: #ffffff;
+  background: var(--cream);
   border: 1.5px solid rgba(92, 111, 148, 0.35);
   border-radius: 6px;
   padding: 12px;
@@ -152,7 +152,7 @@
   font-family: var(--font-mono);
   font-size: 14px;
   color: var(--ink);
-  background: #ffffff;
+  background: var(--cream);
   border: 1.5px solid rgba(92, 111, 148, 0.35);
   border-radius: 6px;
   padding: 0 12px;

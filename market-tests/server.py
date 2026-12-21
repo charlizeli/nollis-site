@@ -189,7 +189,7 @@ def results_page(show, page):
   .res-products {{ margin-bottom: 20px; }}
   .res-sub {{ color: var(--ink-muted); margin-bottom: 40px; }}
   .res-stats {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }}
-  .res-stat {{ background: #fff; border-radius: 10px; padding: 24px; min-width: 0; }}
+  .res-stat {{ background: var(--cream); border: 1px solid rgba(92,111,148,0.18); border-radius: 10px; padding: 24px; min-width: 0; }}
   .res-num {{ font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--navy); line-height: 1.1; }}
   .res-label {{ color: var(--ink-muted); font-size: 14px; margin-top: 6px; }}
   .res-bar {{ display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: rgba(92,111,148,0.15); margin-bottom: 8px; }}
@@ -207,7 +207,7 @@ def results_page(show, page):
   .res-tabs {{ display: flex; gap: 8px; font-size: 14px; flex-wrap: wrap; }}
   .res-tabs a {{ padding: 8px 14px; border-radius: 6px; border: 1.5px solid rgba(92,111,148,0.32); color: var(--ink); }}
   .res-tabs a.res-on {{ border-color: var(--navy); background: rgba(92,111,148,0.18); font-weight: 700; }}
-  .res-scroll {{ background: #fff; border-radius: 10px; overflow-x: auto; }}
+  .res-scroll {{ background: var(--cream); border: 1px solid rgba(92,111,148,0.18); border-radius: 10px; overflow-x: auto; }}
   .res-table {{ width: 100%; border-collapse: collapse; font-size: 14px; }}
   .res-table th {{ text-align: left; font-weight: 700; color: var(--ink-muted); padding: 14px 20px; border-bottom: 1px solid var(--border); white-space: nowrap; }}
   .res-table td {{ padding: 14px 20px; border-bottom: 1px solid var(--border); vertical-align: top; }}

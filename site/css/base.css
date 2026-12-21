@@ -157,7 +157,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* opposites */
-.opposites { padding: 120px 0; background: #ffffff; }
+.opposites { padding: 120px 0; background: var(--cream); }
 .opposites-heading {
   font-size: 32px;
   text-align: left;
@@ -352,7 +352,7 @@ a { color: inherit; text-decoration: none; }
 .step-text { font-size: 15px; color: #5C6F94; }
 
 /* key ingredients */
-.key-ingredients { padding-top: 96px; padding-bottom: 96px; background: #ffffff; }
+.key-ingredients { padding-top: 96px; padding-bottom: 96px; background: var(--cream); }
 .key-ingredients-head {
   max-width: 560px;
   margin-bottom: 40px;
@@ -403,6 +403,7 @@ a { color: inherit; text-decoration: none; }
 }
 .ki-card {
   background: var(--cream);
+  border: 1px solid rgba(92, 111, 148, 0.18);
   padding: 16px;
   padding-top: 44px;
   border-radius: 10px;
@@ -437,7 +438,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* reviews */
-.reviews { padding: 96px 0; background: #ffffff; }
+.reviews { padding: 96px 0; background: var(--cream); }
 .reviews-head {
   display: flex;
   align-items: center;
@@ -507,6 +508,7 @@ a { color: inherit; text-decoration: none; }
 }
 .review-card {
   background: var(--cream);
+  border: 1px solid rgba(92, 111, 148, 0.18);
   padding: 28px 26px;
   border-radius: 10px;
   display: flex;
@@ -683,7 +685,7 @@ a { color: inherit; text-decoration: none; }
 .routine-grid { align-items: start; }
 .routine-grid > * { min-width: 0; }
 
-.range { padding: 96px 0; background: #ffffff; }
+.range { padding: 96px 0; background: var(--cream); }
 .range-head {
   max-width: 560px;
   margin-bottom: 48px;
@@ -703,6 +705,7 @@ a { color: inherit; text-decoration: none; }
 }
 .range-card {
   background: var(--cream);
+  border: 1px solid rgba(92, 111, 148, 0.18);
   border-radius: 10px;
   overflow: hidden;
   display: flex;
