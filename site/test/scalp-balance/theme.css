@@ -1,5 +1,0 @@
-/* Scalp balance test page only. Loaded after the shared styles. */
-
-/* "What balance feels like": 1240px wide instead of the usual 1180px, with
-   the heading moving with it so they stay lined up */
-.results .wrap { max-width: 1240px; }
