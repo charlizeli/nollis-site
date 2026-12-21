@@ -167,8 +167,3 @@
   .feedback-panel { padding: 24px; }
   .feedback-submit { width: 100%; }
 }
-
-/* same section spacing as the rest of the page (see base.css) */
-@media (min-width: 861px) {
-  .feedback { padding-top: 120px; padding-bottom: 120px; }
-}
