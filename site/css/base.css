@@ -757,3 +757,19 @@ a { color: inherit; text-decoration: none; }
   .range-grid { grid-template-columns: minmax(0, 1fr); }
   .cta-actions { justify-content: center; }
 }
+
+/* section spacing: 120px above and below every section on desktop and tablet
+   landscape. Phones keep the tighter spacing set above. */
+@media (min-width: 861px) {
+  .hero-copy,
+  .opposites,
+  .results,
+  .benefit,
+  .key-ingredients,
+  .range,
+  .how-to-use,
+  .routine,
+  .reviews,
+  .faq,
+  .cta-inner { padding-top: 120px; padding-bottom: 120px; }
+}
