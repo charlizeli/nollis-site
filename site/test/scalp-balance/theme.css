@@ -3,7 +3,7 @@
 /* before and after */
 .proof { padding: 96px 0; }
 .proof h2 { font-size: 32px; margin-bottom: 40px; }
-.proof-figure { margin: 0; max-width: 1000px; }
+.proof-figure { margin: 0; max-width: 720px; }
 .proof-media { position: relative; }
 .proof-media img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .proof-tag {
