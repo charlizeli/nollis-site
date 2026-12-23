@@ -12,6 +12,6 @@
 }
 
 /* more room between the intro text and the images, less before "Full ingredient list" */
-.key-ingredients-head { margin-bottom: 80px; }
+.key-ingredients-head { margin-bottom: 61px; }
 .key-ingredients-grid { margin-top: 0; }
-.full-list { margin-top: 8px; }
+.full-list { margin-top: 16px; }
