@@ -2,3 +2,11 @@
 
 /* "Three steps" photo: keep the hand and scalp in the square crop */
 .how-media img.photo-apply { object-position: 50% 22%; }
+
+/* ingredient images: 80 x 80 box, sitting on the top edge of each card */
+.ki-thumb {
+  top: -30px;
+  right: 14px;
+  width: 80px;
+  height: 80px;
+}
