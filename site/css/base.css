@@ -310,7 +310,7 @@ a { color: inherit; text-decoration: none; }
 }
 .how-media { min-width: 0; }
 /* lifts a dark photo without editing the file; raise or lower the number to taste */
-.how-media img.photo-brighter { filter: brightness(1.2); }
+.how-media img.photo-brighter { filter: brightness(1.3); }
 .how-media img {
   width: 100%;
   aspect-ratio: 1 / 1;
