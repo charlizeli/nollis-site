@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../../css/base.css">
 <link rel="stylesheet" href="../feedback.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -36,8 +37,28 @@
           <a href="#feedback" class="btn btn-navy">Tell us what you think</a>
         </div>
       </div>
-      <div class="hero-media">
-        <img src="../../assets/scalp-balance/product.webp" alt="Nollis scalp balance bottle, 500ml" loading="eager">
+      <div class="hero-media hero-carousel" role="region" aria-roledescription="carousel" aria-label="Scalp balance photos">
+        <div class="hero-track" tabindex="0">
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+            <img src="../../assets/scalp-balance/product.webp" alt="Nollis scalp balance bottle, 500ml" loading="eager">
+          </div>
+          <div class="hero-slide hero-split" role="group" aria-roledescription="slide" aria-label="2 of 2: before and after" aria-hidden="true">
+            <div class="hero-half">
+              <img src="before.jpg" alt="Scalp before: oily roots with visible flaking" width="598" height="1197" loading="lazy">
+              <span class="hero-tag">Before</span>
+            </div>
+            <div class="hero-half">
+              <img src="after.jpg" alt="Scalp after: calm, clean roots" width="598" height="1197" loading="lazy">
+              <span class="hero-tag">After</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="hero-arrow hero-prev" aria-label="Previous photo">&#8592;</button>
+        <button type="button" class="hero-arrow hero-next" aria-label="Next photo">&#8594;</button>
+        <div class="hero-dots">
+          <button type="button" class="hero-dot" aria-label="Show photo 1 of 2" aria-current="true"></button>
+          <button type="button" class="hero-dot" aria-label="Show photo 2 of 2" aria-current="false"></button>
+        </div>
       </div>
     </div>
   </section>
@@ -335,6 +356,7 @@
     });
   })();
 </script>
+<script src="carousel.js"></script>
 <script src="../config.js"></script>
 <script src="../feedback.js"></script>
 </body>
