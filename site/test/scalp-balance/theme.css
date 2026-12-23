@@ -1,39 +1,4 @@
 /* Scalp balance test page only. Loaded after the shared styles. */
 
-/* before and after */
-.proof { padding: 96px 0; }
-.proof h2 { font-size: 32px; margin-bottom: 40px; }
-.proof-figure { margin: 0; max-width: 720px; }
-.proof-media { position: relative; }
-.proof-media img { display: block; width: 100%; height: auto; border-radius: 8px; }
-.proof-tag {
-  position: absolute;
-  top: 14px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  background: var(--cream);
-  color: var(--navy);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.proof-tag-before { left: 14px; }
-.proof-tag-after { left: calc(50% + 14px); }
-.proof-figure figcaption {
-  margin-top: 14px;
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
 /* "Three steps" photo: keep the hand and scalp in the square crop */
 .how-media img.photo-apply { object-position: 50% 22%; }
-
-@media (max-width: 860px) {
-  .proof h2 { font-size: 26px; margin-bottom: 28px; }
-  .proof-tag { top: 8px; font-size: 11px; padding: 3px 8px; }
-  .proof-tag-before { left: 8px; }
-  .proof-tag-after { left: calc(50% + 8px); }
-}
