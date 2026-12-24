@@ -142,3 +142,9 @@
   font-weight: 600;
   line-height: 1.4;
 }
+
+/* small screens: the band is shorter, so tighten the labels and dots to keep them apart */
+@media (max-width: 600px) {
+  .hero-ba-tag { margin-top: 6px; font-size: 14px; }
+  .hero-dots { bottom: 8px; padding: 6px 10px; }
+}
