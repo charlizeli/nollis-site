@@ -1,7 +1,7 @@
 /* Scalp balance test page only. Loaded after the shared styles. */
 
-/* "Three steps" photo: keep the hand and scalp in the square crop */
-.how-media img.photo-apply { object-position: 50% 22%; }
+/* "Three steps" photo: keep the hand and hair in the square crop */
+.how-media img.photo-steps { object-position: 50% 30%; }
 
 /* ingredient images: 80 x 80 box, sitting on the top edge of each card */
 .ki-thumb {
