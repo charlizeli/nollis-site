@@ -62,7 +62,7 @@
   gap: 10px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(249, 247, 243, 0.85);
+  background: rgba(249, 247, 243, 0.7);
 }
 .hero-dot {
   width: 8px;
@@ -87,8 +87,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid rgba(92, 111, 148, 0.25);
-  background: rgba(249, 247, 243, 0.85);
+  border: 0;
+  background: rgba(249, 247, 243, 0.7);
   color: #B9836F;
   font-size: 18px;
   line-height: 1;
@@ -103,7 +103,6 @@
 .hero-arrow:hover,
 .hero-arrow:active {
   background: #B9836F;
-  border-color: #B9836F;
   color: #ffffff;
 }
 .hero-arrow:focus-visible,
