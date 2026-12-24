@@ -686,6 +686,14 @@ a { color: inherit; text-decoration: none; }
 .routine { padding: 96px 0; }
 .routine-grid { align-items: start; }
 .routine-grid > * { min-width: 0; }
+.routine-grid { align-items: center; }
+.routine-media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+.routine-content { display: flex; flex-direction: column; gap: 40px; }
 
 .range { padding: 96px 0; background: var(--cream); }
 .range-head {
