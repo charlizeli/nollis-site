@@ -113,14 +113,13 @@
 .reviews-arrow:hover,
 .reviews-arrow:active { color: #ffffff; }
 
-/* third hero slide: before and after photo, with the labels in the beige band under it */
-.hero-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 80% 20%; }
+/* third hero slide: before and after photo, with the labels in the beige band above it */
+.hero-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 18% 82%; }
 .hero-ba-tag {
-  grid-row: 2;
+  grid-row: 1;
   align-self: center;
   justify-self: center;
   position: relative;
-  margin-top: -14px;
   color: var(--navy);
   font-family: var(--font-display);
   font-size: 16px;
