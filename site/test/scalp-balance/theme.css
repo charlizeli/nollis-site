@@ -16,8 +16,9 @@
 .key-ingredients-grid { margin-top: 0; }
 .full-list { margin-top: 16px; }
 
-/* hero photo carousel: same look as the reviews carousel (round outline arrows, dots below, orange accents) */
+/* hero photo carousel: round arrows with orange chevrons in the middle of the photo, dots at the bottom */
 .hero-carousel {
+  position: relative;
   align-self: start;
   aspect-ratio: auto;
   min-height: 0;
@@ -47,16 +48,21 @@
 }
 .hero-slide > img { position: absolute; inset: 0; }
 .hero-controls {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  margin-top: 20px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
+.hero-controls button { pointer-events: auto; }
 .hero-dots {
-  grid-column: 2;
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
   display: flex;
-  justify-content: center;
   gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(249, 247, 243, 0.85);
 }
 .hero-dot {
   width: 8px;
@@ -64,27 +70,25 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--border);
+  background: rgba(92, 111, 148, 0.25);
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
-.hero-dot:hover { background: rgba(92, 111, 148, 0.3); }
+.hero-dot:hover { background: rgba(92, 111, 148, 0.4); }
 .hero-dot[aria-current="true"] {
   background: #B9836F;
   transform: scale(1.2);
 }
-.hero-arrows {
-  grid-column: 3;
-  justify-self: end;
-  display: flex;
-  gap: 10px;
-}
+.hero-arrows { display: contents; }
 .hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  background: transparent;
+  border: 1px solid rgba(92, 111, 148, 0.25);
+  background: rgba(249, 247, 243, 0.85);
   color: #B9836F;
   font-size: 18px;
   line-height: 1;
@@ -94,6 +98,8 @@
   justify-content: center;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
+.hero-prev { left: 14px; }
+.hero-next { right: 14px; }
 .hero-arrow:hover,
 .hero-arrow:active {
   background: #B9836F;
@@ -102,3 +108,8 @@
 }
 .hero-arrow:focus-visible,
 .hero-dot:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+/* reviews arrows: orange chevrons (fill orange on hover, as before) */
+.reviews-arrow { color: #B9836F; }
+.reviews-arrow:hover,
+.reviews-arrow:active { color: #ffffff; }
