@@ -1,0 +1,114 @@
+/* Scalp balance test page only. Loaded after the shared styles. */
+
+/* "Three steps" photo: keep the hand and scalp in the square crop */
+.how-media img.photo-apply { object-position: 50% 22%; }
+
+/* ingredient images: 80 x 80 box, sitting on the top edge of each card */
+.ki-thumb {
+  top: -30px;
+  right: 14px;
+  width: 80px;
+  height: 80px;
+}
+
+/* more room between the intro text and the images, less before "Full ingredient list" */
+.key-ingredients-head { margin-bottom: 61px; }
+.key-ingredients-grid { margin-top: 0; }
+.full-list { margin-top: 16px; }
+
+/* hero photo carousel: round arrows with orange chevrons in the middle of the photo, dots at the bottom */
+.hero-carousel {
+  position: relative;
+  align-self: start;
+  aspect-ratio: auto;
+  min-height: 0;
+  overflow: visible;
+  background: transparent;
+}
+.hero-frame {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #b9a998;
+}
+.hero-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.hero-track::-webkit-scrollbar { display: none; }
+.hero-slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
+.hero-slide > img { position: absolute; inset: 0; }
+.hero-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-controls button { pointer-events: auto; }
+.hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(249, 247, 243, 0.5);
+}
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(92, 111, 148, 0.25);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.hero-dot:hover { background: rgba(92, 111, 148, 0.4); }
+.hero-dot[aria-current="true"] {
+  background: #B9836F;
+  transform: scale(1.2);
+}
+.hero-arrows { display: contents; }
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(249, 247, 243, 0.5);
+  color: #B9836F;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.hero-prev { left: 14px; }
+.hero-next { right: 14px; }
+.hero-arrow:hover,
+.hero-arrow:active {
+  background: #B9836F;
+  color: #ffffff;
+}
+.hero-arrow:focus-visible,
+.hero-dot:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+/* reviews arrows: orange chevrons (fill orange on hover, as before) */
+.reviews-arrow { color: #B9836F; }
+.reviews-arrow:hover,
+.reviews-arrow:active { color: #ffffff; }

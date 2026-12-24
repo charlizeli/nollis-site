@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../../css/base.css">
 <link rel="stylesheet" href="../feedback.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -36,8 +37,27 @@
           <a href="#feedback" class="btn btn-navy">Tell us what you think</a>
         </div>
       </div>
-      <div class="hero-media">
-        <img src="../../assets/scalp-balance/product.webp" alt="Nollis scalp balance bottle, 500ml" loading="eager">
+      <div class="hero-media hero-carousel" role="region" aria-roledescription="carousel" aria-label="Scalp balance photos">
+        <div class="hero-frame">
+          <div class="hero-track" tabindex="0">
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+              <img src="../../assets/scalp-balance/product.webp" alt="Nollis scalp balance bottle, 500ml" loading="eager">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true">
+              <img src="texture.jpg" alt="A smear of the grey scalp treatment on a cream surface" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="hero-controls">
+          <div class="hero-dots">
+            <button type="button" class="hero-dot" aria-label="Show photo 1 of 2" aria-current="true"></button>
+            <button type="button" class="hero-dot" aria-label="Show photo 2 of 2" aria-current="false"></button>
+          </div>
+          <div class="hero-arrows">
+            <button type="button" class="hero-arrow hero-prev" aria-label="Previous photo">&#8249;</button>
+            <button type="button" class="hero-arrow hero-next" aria-label="Next photo">&#8250;</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -96,22 +116,22 @@
     </div>
     <div class="wrap key-ingredients-grid">
       <div class="ki-card">
-        <div class="ki-thumb"><img src="../../assets/scalp-balance/charcoal.svg" alt="Chunks of activated charcoal" loading="lazy"></div>
+        <div class="ki-thumb"><img src="ingredients/charcoal.png" alt="Chunks of activated charcoal" loading="lazy"></div>
         <h4>Charcoal</h4>
         <p>Helps absorb excess oil.</p>
       </div>
       <div class="ki-card">
-        <div class="ki-thumb"><img src="../../assets/scalp-balance/panthenol.svg" alt="Drop of moisturising gel" loading="lazy"></div>
+        <div class="ki-thumb"><img src="ingredients/panthenol.png" alt="Drop of panthenol" loading="lazy"></div>
         <h4>Panthenol</h4>
         <p>Helps moisturize and condition.</p>
       </div>
       <div class="ki-card">
-        <div class="ki-thumb"><img src="../../assets/scalp-balance/allantoin.svg" alt="Mound of white allantoin powder" loading="lazy"></div>
+        <div class="ki-thumb"><img src="ingredients/allantoin.png" alt="Mound of white allantoin powder" loading="lazy"></div>
         <h4>Allantoin</h4>
         <p>Helps soothe the scalp.</p>
       </div>
       <div class="ki-card">
-        <div class="ki-thumb"><img src="../../assets/scalp-balance/menthol.svg" alt="Mint leaves" loading="lazy"></div>
+        <div class="ki-thumb"><img src="ingredients/menthol.png" alt="Fresh mint leaves" loading="lazy"></div>
         <h4>Menthol</h4>
         <p>Leaves a fresh, cooling sensation.</p>
       </div>
@@ -132,7 +152,7 @@
   <section class="how-to-use" id="how-to-use">
     <div class="wrap how-grid">
       <div class="how-media">
-        <img src="../../assets/shared/how-to-use.jpg" alt="Working shampoo through wet hair in the shower" loading="lazy">
+        <img src="apply.jpg" class="photo-apply" alt="Massaging the treatment into the scalp with the fingertips" loading="lazy">
       </div>
       <div class="how-content">
         <div class="how-copy">
@@ -335,6 +355,7 @@
     });
   })();
 </script>
+<script src="carousel.js"></script>
 <script src="../config.js"></script>
 <script src="../feedback.js"></script>
 </body>
