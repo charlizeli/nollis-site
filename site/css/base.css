@@ -693,8 +693,9 @@ a { color: inherit; text-decoration: none; }
 .routine-grid { align-items: center; }
 .routine-media img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: 50% 40%;
   display: block;
 }
 .routine-content { display: flex; flex-direction: column; gap: 40px; }

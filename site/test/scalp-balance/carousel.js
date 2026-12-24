@@ -1,4 +1,4 @@
-/* Hero photo carousel: swipe or scroll sideways, arrows, dots and arrow keys. */
+/* Hero photo carousel: swipe or scroll sideways, arrows, thumbnails and arrow keys. */
 (function () {
   const root = document.querySelector('.hero-carousel');
   if (!root) return;
@@ -16,6 +16,14 @@
     current = Math.round(track.scrollLeft / track.clientWidth) || 0;
     dots.forEach(function (d, n) { d.setAttribute('aria-current', n === current ? 'true' : 'false'); });
     slides.forEach(function (s, n) { s.setAttribute('aria-hidden', n === current ? 'false' : 'true'); });
+    // keep the active thumbnail in view when the row scrolls sideways (phones)
+    var d = dots[current], row = d && d.parentNode;
+    if (row && row.scrollWidth > row.clientWidth) {
+      var left = d.offsetLeft - row.offsetLeft;
+      if (left < row.scrollLeft || left + d.offsetWidth > row.scrollLeft + row.clientWidth) {
+        row.scrollTo({ left: left - (row.clientWidth - d.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+      }
+    }
   }
 
   track.addEventListener('scroll', sync, { passive: true });
