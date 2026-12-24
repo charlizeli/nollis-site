@@ -16,7 +16,7 @@
 .key-ingredients-grid { margin-top: 0; }
 .full-list { margin-top: 16px; }
 
-/* hero photo carousel: arrows on the photo, 80 x 80 thumbnails in a row underneath */
+/* hero photo carousel: a row under the photo with 80 x 80 thumbnails in the middle and the arrows either side */
 .hero-carousel {
   position: relative;
   align-self: start;
@@ -26,7 +26,6 @@
   background: transparent;
 }
 .hero-frame {
-  position: relative;
   aspect-ratio: 1 / 1;
   overflow: hidden;
   background: #b9a998;
@@ -49,19 +48,21 @@
 }
 .hero-slide > img { position: absolute; inset: 0; }
 
-/* arrows: 50% see-through white circle, orange chevron, vertically centred on the photo edges */
-.hero-arrows { display: contents; }
+/* controls row: arrow, thumbnails centred under the photo, arrow */
+.hero-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
 .hero-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--border);
+  background: transparent;
   color: #B9836F;
   font-size: 18px;
   line-height: 1;
@@ -69,27 +70,27 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.hero-prev { left: 12px; }
-.hero-next { right: 12px; }
 .hero-arrow:hover,
 .hero-arrow:active {
   background: #B9836F;
+  border-color: #B9836F;
   color: #ffffff;
 }
 
-/* thumbnails: 80 x 80 squares, scroll sideways if the row is wider than the photo */
-.hero-controls { margin-top: 16px; }
+/* thumbnails: 80 x 80 squares, centred when they fit, scroll sideways when they do not (phones) */
 .hero-dots {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
   scrollbar-width: none;
   padding: 3px;
   margin: -3px;
 }
 .hero-dots::-webkit-scrollbar { display: none; }
+.hero-dot:first-child { margin-left: auto; }
+.hero-dot:last-child { margin-right: auto; }
 .hero-dot {
   flex: 0 0 80px;
   width: 80px;
