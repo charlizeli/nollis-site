@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>nollis — leave-in conditioner</title>
 <link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="carousel.css">
 </head>
 <body>
 
@@ -34,8 +35,33 @@
           <a href="#buy" class="btn btn-navy">Buy — €48 <span class="btn-muted">· 300 ml</span></a>
         </div>
       </div>
-      <div class="hero-media">
-        <img src="../assets/conditioner/conditioner.webp" alt="Nollis leave-in conditioner pump bottle, 300ml" loading="eager">
+      <div class="hero-media hero-carousel" role="region" aria-roledescription="carousel" aria-label="Conditioner photos">
+        <div class="hero-frame">
+          <div class="hero-track" tabindex="0">
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+              <img src="../assets/conditioner/conditioner.webp" alt="Nollis leave-in conditioner pump bottle, 300ml" loading="eager">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+              <img src="../assets/conditioner/conditioner-hair.webp" alt="Working the leave-in conditioner through wet hair with both hands" loading="lazy">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+              <img src="../assets/conditioner/conditioner-texture.webp" alt="A smear of the white leave-in conditioner on a cream surface" loading="lazy">
+            </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+              <img src="../assets/conditioner/conditioner-tiles.webp" alt="Nollis leave-in conditioner bottle on blue tiles in a sunlit shower corner" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="hero-controls">
+          <button type="button" class="hero-arrow hero-prev" aria-label="Previous photo">&#8249;</button>
+          <div class="hero-dots">
+            <button type="button" class="hero-dot" aria-label="Show photo 1 of 4" aria-current="true"><img src="../assets/conditioner/thumbs/bottle.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="hero-dot" aria-label="Show photo 2 of 4" aria-current="false"><img src="../assets/conditioner/thumbs/hair.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="hero-dot" aria-label="Show photo 3 of 4" aria-current="false"><img src="../assets/conditioner/thumbs/texture.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="hero-dot" aria-label="Show photo 4 of 4" aria-current="false"><img src="../assets/conditioner/thumbs/tiles.jpg" alt="" loading="lazy"></button>
+          </div>
+          <button type="button" class="hero-arrow hero-next" aria-label="Next photo">&#8250;</button>
+        </div>
       </div>
     </div>
   </section>
@@ -64,23 +90,6 @@
           <h3>Stronger, fewer splits</h3>
           <p>Helps prevent split ends and breakage.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="benefits">
-    <div class="wrap benefits-grid">
-      <div class="benefit">
-        <h3>Hydrate</h3>
-        <p>Betaine and small-molecule moisturizers draw water into each strand.</p>
-      </div>
-      <div class="benefit">
-        <h3>Detangle</h3>
-        <p>Hydrolyzed wheat protein smooths the lengths so a comb glides through.</p>
-      </div>
-      <div class="benefit">
-        <h3>Protect</h3>
-        <p>A light protective layer helps shield hair from everyday damage.</p>
       </div>
     </div>
   </section>
@@ -306,5 +315,6 @@
     });
   })();
 </script>
+<script src="carousel.js"></script>
 </body>
 </html>
