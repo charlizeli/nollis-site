@@ -1,4 +1,4 @@
-/* Conditioner page: hero photo carousel (same as the scalp balance page). */
+/* Conditioner page styles: hero photo carousel and ingredient cards, matching the scalp balance page. */
 
 /* hero photo carousel: a row under the photo with 80 x 80 thumbnails in the middle and the arrows either side */
 .hero-carousel {
@@ -110,3 +110,16 @@
     height: 64px;
   }
 }
+
+/* ingredient images: same as the scalp balance page. 80 x 80 box, sitting on the top edge of each card */
+.ki-thumb {
+  top: -30px;
+  right: 14px;
+  width: 80px;
+  height: 80px;
+}
+
+/* more room between the intro text and the images, less before "Full ingredient list" */
+.key-ingredients-head { margin-bottom: 61px; }
+.key-ingredients-grid { margin-top: 0; }
+.full-list { margin-top: 16px; }
