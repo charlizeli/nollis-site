@@ -7,8 +7,6 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../../css/base.css">
 <link rel="stylesheet" href="../feedback.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300&display=swap">
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
@@ -179,6 +177,10 @@
     <div class="wrap">
       <div class="reviews-head">
         <h2>What people are saying</h2>
+        <div class="reviews-arrows">
+          <button class="reviews-arrow" data-dir="-1" aria-label="Previous reviews">‹</button>
+          <button class="reviews-arrow" data-dir="1" aria-label="Next reviews">›</button>
+        </div>
       </div>
       <div class="reviews-carousel">
         <div class="reviews-track">
@@ -199,7 +201,46 @@
               <p class="review-author">Meredith K.</p>
             </div>
           </div>
+          <div class="reviews-slide">
+            <div class="review-card">
+              <span class="stars">★★★★☆</span>
+              <p>Fine, oily hair here, and most "hydrating" anything makes me look like I haven't washed in days. This is different because it's clearly meant for the scalp and not the lengths — I still condition my ends separately but this handles the roots. Would recommend to anyone with the same oily-roots, dry-ends combo.</p>
+              <p class="review-author">Jess A.</p>
+            </div>
+            <div class="review-card">
+              <span class="stars">★★★★★</span>
+              <p>I get mild dandruff when I'm stressed or the seasons change. This has noticeably cut down on the flaking without making my hair greasy. Three washes a week works well for me.</p>
+              <p class="review-author">Daniel O.</p>
+            </div>
+            <div class="review-card">
+              <span class="stars">★★★★★</span>
+              <p>Wasn't expecting much honestly, but the texture is nice and a little goes a long way. My hair feels noticeably softer when it dries too.</p>
+              <p class="review-author">Aaliyah R.</p>
+            </div>
+          </div>
+          <div class="reviews-slide">
+            <div class="review-card">
+              <span class="stars">★★★★★</span>
+              <p>I run most mornings before work so my scalp gets sweaty a lot, and dry shampoo alone wasn't cutting it anymore. This has become part of my every-other-day routine. The cooling sensation is subtle, not overpowering like some menthol products, and it fades within a few minutes.</p>
+              <p class="review-author">Marcus L.</p>
+            </div>
+            <div class="review-card">
+              <span class="stars">★★★★☆</span>
+              <p>I have color-treated hair so I'm cautious about anything new near my roots. No fading after two months of regular use, and the bottle lasts a long time since you only need a small amount.</p>
+              <p class="review-author">Sophie T.</p>
+            </div>
+            <div class="review-card">
+              <span class="stars">★★★★★</span>
+              <p>This has become a staple in my routine. My scalp used to feel oily by day two after washing, now I can stretch to day three. No miracle claims, it just does what it says.</p>
+              <p class="review-author">Nathan B.</p>
+            </div>
+          </div>
         </div>
+      </div>
+      <div class="reviews-dots">
+        <button class="reviews-dot is-active" data-slide="0" aria-label="Show reviews 1 to 3"></button>
+        <button class="reviews-dot" data-slide="1" aria-label="Show reviews 4 to 6"></button>
+        <button class="reviews-dot" data-slide="2" aria-label="Show reviews 7 to 9"></button>
       </div>
     </div>
   </section>
