@@ -158,3 +158,63 @@
 
 /* fourth hero slide: keep the fingers and scalp in the square crop */
 .hero-slide > img.hero-hands { object-position: 50% 22%; }
+
+/* ===== Premium trial (test page only): calmer type, more space, quieter reviews. Delete this block to undo. ===== */
+
+/* body copy in a clean sans; mono kept for small labels, nav, buttons and prices */
+body { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.7; }
+.eyebrow, .main-nav a, .btn, .hero-note, .review-author, .btn-muted { font-family: var(--font-mono); }
+
+/* lighter, larger headlines */
+h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 400; letter-spacing: -0.02em; }
+.hero-copy h1 { font-size: clamp(40px, 4.6vw, 62px); line-height: 1.06; letter-spacing: -0.03em; }
+.results-heading,
+.key-ingredients-head h2,
+.how-copy h2,
+.reviews-head h2,
+.faq-grid h2,
+.feedback-intro h2 { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.12; font-weight: 400; }
+.result-col h3, .ki-card h4, .steps h3 { font-weight: 500; }
+.hero-lead { font-size: 17px; line-height: 1.7; width: 460px; }
+.ki-card p, .result-col p, .steps p, .key-ingredients-head p { font-size: 15px; }
+
+/* quieter buttons */
+.btn { padding: 15px 30px; border-radius: 2px; font-size: 13px; letter-spacing: 0.06em; }
+
+/* more space between sections */
+.results,
+.key-ingredients,
+.reviews,
+.faq { padding-top: 144px; padding-bottom: 144px; }
+.how-content { padding: 64px 0; }
+@media (max-width: 800px) {
+  .results, .key-ingredients, .reviews, .faq { padding-top: 88px; padding-bottom: 88px; }
+}
+
+/* FAQ questions in sans */
+.faq-list summary { font-family: 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 16px; }
+.faq-list p, .faq-list .faq-answer { font-size: 15px; }
+
+/* reviews: three quiet quotes, no boxes */
+.reviews-head { margin-bottom: 56px; }
+.reviews-slide { gap: 56px; }
+.review-card {
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 28px 0 0;
+}
+.review-card .stars { font-size: 13px; letter-spacing: 3px; margin-bottom: 20px; }
+.review-card p:not(.stars):not(.review-author) {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+}
+.review-author { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+@media (max-width: 800px) {
+  .reviews-slide { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
