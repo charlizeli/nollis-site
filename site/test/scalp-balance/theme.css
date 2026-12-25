@@ -119,6 +119,15 @@
 .hero-arrow:focus-visible,
 .hero-dot:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
+/* phones: slightly smaller thumbnails (64 x 64) */
+@media (max-width: 600px) {
+  .hero-dot {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+}
+
 /* reviews arrows: orange chevrons (fill orange on hover, as before) */
 .reviews-arrow { color: #B9836F; }
 .reviews-arrow:hover,
