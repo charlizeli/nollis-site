@@ -3,6 +3,19 @@
 /* "Three steps" photo: keep the hand and hair in the square crop */
 .how-media img.photo-steps { object-position: 50% 30%; }
 
+/* ingredient images: 80 x 80 box, sitting on the top edge of each card */
+.ki-thumb {
+  top: -30px;
+  right: 14px;
+  width: 80px;
+  height: 80px;
+}
+
+/* more room between the intro text and the images, less before "Full ingredient list" */
+.key-ingredients-head { margin-bottom: 61px; }
+.key-ingredients-grid { margin-top: 0; }
+.full-list { margin-top: 16px; }
+
 /* hero photo carousel: a row under the photo with 80 x 80 thumbnails in the middle and the arrows either side */
 .hero-carousel {
   position: relative;
