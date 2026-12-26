@@ -94,6 +94,16 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .benefit h3 { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: -.02em; line-height: 1.2; }
 .benefit p { margin-top: 6px; color: var(--muted); font-size: 14.5px; max-width: 34ch; }
 
+/* Science (formula) */
+.science { margin-top: clamp(48px, 6vw, 88px); margin-bottom: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.science h2 { font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -.045em; line-height: 1.06; }
+.sci-list { margin-top: 26px; border-top: 1px solid var(--line); max-width: 520px; }
+.sci-list li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.sci-list b { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: -.02em; color: var(--ink); }
+.sci-list span { color: var(--text); }
+.science-media { aspect-ratio: 1 / .92; overflow: hidden; background: var(--card); }
+.science.flip .science-media { order: -1; }
+
 /* Complete your routine */
 .cross { margin-top: clamp(40px, 5vw, 64px); padding-top: 26px; padding-bottom: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
 .cross h2 { margin-bottom: 18px; }
@@ -156,6 +166,9 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
   .benefit + .benefit { border-top: 1px solid var(--line); }
   .band { aspect-ratio: 4 / 3; }
   .main-nav { display: none; }
+  .science { grid-template-columns: 1fr; gap: 28px; }
+  .science.flip .science-media { order: 0; }
+  .sci-list li { grid-template-columns: 110px 1fr; }
   .cross-card { grid-template-columns: 88px 1fr; gap: 16px; }
   .cross-img { width: 88px; height: 88px; }
   .cross-buy { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }

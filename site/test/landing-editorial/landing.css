@@ -59,23 +59,8 @@
 .l-feel-copy p { margin-top: 22px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; text-wrap: balance; }
 .l-feel-copy p.end { font-family: var(--display); font-weight: 500; color: var(--ink); letter-spacing: -.02em; margin-top: 30px; }
 
-/* Why it works: benefits on the left with hairlines, photo on the right */
-.l-why { margin-top: clamp(72px, 9vw, 128px); }
-.l-why .row { align-items: center; }
-.l-why-copy { grid-column: 1 / span 5; }
-.l-why-copy h2 { margin-top: 16px; font-size: clamp(28px, 2.9vw, 42px); letter-spacing: -.04em; line-height: 1.06; }
-.l-why-copy .intro { margin-top: 18px; max-width: 42ch; }
-.why-list { margin-top: 28px; border-top: 1px solid var(--line); }
-.why-item { display: grid; grid-template-columns: 40px 1fr; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.why-item span { font-size: 13px; color: var(--muted); padding-top: 4px; }
-.why-item h3 { font-family: var(--display); font-weight: 500; font-size: 19px; letter-spacing: -.02em; line-height: 1.2; }
-.why-item p { margin-top: 5px; max-width: 46ch; color: var(--text); }
-.why-link { display: inline-block; margin-top: 26px; }
-.l-why-media { grid-column: 7 / span 6; }
-.l-why-media .ph { aspect-ratio: 1 / 1.04; background: var(--card, #e8e1d4); }
-
-/* Routine addition */
-.steps-note { margin-top: 20px; font-family: var(--display); font-weight: 500; letter-spacing: -.02em; color: var(--ink); font-size: 17px; }
+/* Routine */
+.how .steps strong { font-weight: 500; color: var(--ink); }
 
 /* Our story: asymmetric portrait with a narrow column of text */
 .l-story { margin-top: clamp(72px, 9vw, 128px); }
@@ -136,8 +121,7 @@
   .l-range-head p.lead { margin-top: 20px; }
   .l-range-grid { grid-template-columns: 1fr; gap: 56px; }
   .l-feel-copy { margin-top: 48px; }
-  .l-why-copy, .l-why-media, .l-story-media, .l-story-copy { grid-column: auto; }
-  .l-why-media { margin-top: 36px; }
+  .l-story-media, .l-story-copy { grid-column: auto; }
   .l-story-copy { padding-top: 28px; }
   .lf-top { grid-template-columns: 1fr; gap: 28px; }
   .lf-form { margin-bottom: 18px; }
