@@ -1,0 +1,135 @@
+/* Homepage art-direction pass (test only). Loaded last on landing-editorial, after type.css.
+   Scoped to this page: other test pages keep the shared type.css look.
+
+   Type: Instrument Sans (primary) + Newsreader (emotional statements, selected emphasis, testimonial).
+   Chosen after a side-by-side test against DM Sans + Cormorant Garamond (too delicate) and Manrope + Newsreader (too geometric).
+   Colour: warm ivory, deep slate text, existing Nollis blue (#596986, kept from the earlier AA-checked choice).
+   Grid: 12 columns, 1280px max, 24-32px gutters, spacing in multiples of 8. */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap');
+
+:root {
+  --bg: #F7F5EF;
+  --ink: #354158;
+  --text: #354158;
+  --line: #DEDED8;
+  --card: #EFECE4;
+  --sans: 'Instrument Sans', 'DM Sans', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --display: var(--sans);
+  --serif: 'Newsreader', 'Times New Roman', serif;
+
+  --pad: clamp(20px, 3vw, 40px);
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --sec: clamp(56px, 8.4vw, 120px);
+
+  --fs-hero: clamp(40px, 4.6vw, 64px);
+  --fs-h2: clamp(32px, 3.2vw, 44px);
+  --fs-statement: clamp(26px, 2.7vw, 38px);
+  --fs-product: clamp(22px, 2vw, 28px);
+  --fs-intro: clamp(18px, 1.45vw, 21px);
+  --fs-body: clamp(16px, 1.2vw, 18px);
+  --fs-nav: clamp(15px, 1.1vw, 16px);
+  --fs-cta: 16px;
+  --fs-label: clamp(13px, .95vw, 14px);
+  --heading-track: -.02em;
+}
+
+body { font-family: var(--sans); }
+h1, h2 { font-weight: 450; letter-spacing: var(--heading-track); }
+h3 { font-weight: 500; letter-spacing: -.01em; }
+h1 em, h2 em { font-family: var(--serif); font-weight: 400; font-size: 1.06em; letter-spacing: -.01em; color: var(--blue); }
+
+/* Buttons: one substantial, consistent CTA (48px high) */
+.go-sm, .l-cta .go, .go-card {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  height: 48px; padding: 0 44px; background: var(--blue); color: var(--on-blue);
+  font-size: var(--fs-cta); font-weight: 500; letter-spacing: .005em; transition: background .2s;
+}
+.go-sm:hover, .l-cta .go:hover, .go-card:hover { background: var(--blue-dark, #4a5874); }
+
+/* 1. Hero: full-bleed photo, then a centred brand statement with an immediate CTA */
+.l-hero-ph { height: clamp(440px, 72vh, 800px); }
+.l-hero-copy { display: block; margin-top: 0; padding-top: clamp(48px, 6vw, 88px); text-align: center; }
+.l-hero-copy h1 { grid-column: auto; font-size: var(--fs-hero); line-height: 1.06; letter-spacing: -.025em; white-space: nowrap; }
+.l-hero-copy .lead { text-wrap: balance; max-width: 540px; margin: 22px auto 0; font-size: var(--fs-intro); line-height: 1.5; }
+.l-hero-copy .go-sm { margin-top: 30px; }
+
+/* 2. Scalp and lengths: centred heading, two large images on one top edge, aligned captions */
+.l-phil { margin-top: var(--sec); }
+.l-statement { max-width: 18em; margin: 0 auto; font-size: var(--fs-statement); line-height: 1.15; letter-spacing: -.02em; }
+.l-duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); max-width: 1080px; margin: clamp(32px, 4vw, 56px) auto 0; align-items: start; }
+.l-duo .a, .l-duo .b { grid-column: auto; margin-top: 0; }
+.l-duo .a .ph, .l-duo .b .ph { aspect-ratio: 4 / 5; }
+.l-duo h3 { margin-top: 24px; font-size: var(--fs-product); line-height: 1.15; }
+.l-duo p { margin-top: 10px; max-width: 34em; font-size: var(--fs-body); line-height: 1.55; color: var(--muted); }
+.l-summary { max-width: 26em; margin: clamp(40px, 5vw, 72px) auto 0; font-size: var(--fs-intro); line-height: 1.5; }
+
+/* 3. The feeling */
+.l-feel { margin-top: var(--sec); }
+.l-feel-ph { height: clamp(360px, 62vh, 700px); }
+.l-feel-copy { margin-top: clamp(40px, 5vw, 72px); }
+
+/* 4. Collection: centred introduction, two large equal products, aligned buttons */
+.l-range { margin-top: var(--sec); }
+.l-range-head { display: block; margin-bottom: clamp(32px, 4vw, 56px); text-align: center; }
+.l-range-head h2 { font-size: var(--fs-h2); line-height: 1.08; }
+.l-range-head p.lead { max-width: 34em; text-wrap: balance; margin: 18px auto 0; font-size: var(--fs-intro); line-height: 1.5; }
+.l-range-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); max-width: none; margin: 0; }
+.l-card { display: flex; flex-direction: column; }
+.l-card .ph { aspect-ratio: 4 / 5; }
+.l-card .ph img { object-position: 50% 50%; }
+.l-card .meta { display: flex; flex-direction: column; align-items: stretch; flex: 1; padding-top: 24px; }
+.l-card .num { font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.l-card .title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 10px; }
+.l-card h3 { font-size: var(--fs-product); line-height: 1.1; }
+.l-card .price { font-size: var(--fs-product); font-weight: 400; line-height: 1.1; }
+.l-card .kind { margin-top: 4px; font-size: var(--fs-body); color: var(--muted); }
+.l-card p.d { flex: 1; max-width: 36em; margin-top: 16px; font-size: var(--fs-body); line-height: 1.55; color: var(--text); }
+.go-card { width: 100%; margin-top: 24px; }
+
+/* 5. Routine: on the 12-column grid (6 + 5) */
+.how { margin-top: var(--sec); }
+.how .media { grid-column: 1 / span 6; }
+.how .media .ph { aspect-ratio: 1 / 1; }
+.how .copy { grid-column: 8 / span 5; padding-right: 0; }
+.how .copy h2 { margin: 0 0 20px; font-size: var(--fs-h2); line-height: 1.08; }
+.how .copy .lead { text-wrap: balance; max-width: 28em; font-size: var(--fs-intro); line-height: 1.5; }
+.steps li { padding: 16px 0; }
+
+/* 6. Testimonial */
+.notes { margin-top: var(--sec); padding: clamp(56px, 6.5vw, 96px) 0; }
+.notes blockquote { margin-top: 0; }
+
+/* 7. Story */
+.l-story { margin-top: var(--sec); padding-bottom: 0; }
+.l-story-copy { margin-top: clamp(56px, 7vw, 104px); }
+.l-story-copy h2 { margin-top: 0; font-size: var(--fs-h2); }
+.l-story-copy p { font-size: var(--fs-body); }
+
+/* 8. Questions */
+.faq { margin-top: var(--sec); }
+.faq .head h2 { margin-top: 0; font-size: var(--fs-h2); }
+
+/* 9. Close and footer */
+.l-cta { margin-top: var(--sec); }
+.l-cta h2 { margin-top: clamp(40px, 5vw, 64px); font-size: var(--fs-h2); line-height: 1.08; }
+.l-cta .go { margin-top: 28px; }
+.l-footer { margin-top: var(--sec); }
+
+/* Tablet */
+@media (max-width: 860px) {
+  .how .media, .how .copy { grid-column: auto; }
+  .how .copy { padding-top: 32px; }
+  .l-hero-copy { padding-top: 48px; }
+}
+
+/* Mobile: designed, not shrunk. 20px margins, stacked images, two-line headline */
+@media (max-width: 640px) {
+  .l-hero-ph { height: auto; aspect-ratio: 4 / 5; }
+  .l-hero-copy h1 { white-space: normal; }
+  .l-hero-copy h1 em { display: block; }
+  .l-hero-copy .go-sm, .l-cta .go { width: 100%; }
+  .l-duo { grid-template-columns: 1fr; gap: 40px; }
+  .l-duo .a .ph, .l-duo .b .ph { aspect-ratio: 1 / 1; }
+  .l-range-grid { grid-template-columns: 1fr; gap: 56px; }
+  .l-card .ph { aspect-ratio: 1 / 1; }
+}
