@@ -86,12 +86,14 @@ section { padding: 0; }
 .sticky-bar .name { font-family: var(--serif); font-size: 18px; font-weight: 300; line-height: 1.1; }
 .sticky-bar .name small { display: block; font-family: var(--sans); font-size: 12px; color: var(--muted); margin-top: 2px; }
 .sticky-bar .btn-add { width: auto; gap: 18px; padding: 13px 18px; }
-.hero .media { grid-column: 5 / span 8; }
-.hero .media .ph { aspect-ratio: 1.12 / 1; }
+.hero .media { grid-column: 6 / span 7; }
+.hero .media .ph { aspect-ratio: .94 / 1; }
+.hero-ph img { object-position: 50% 40%; }
 
 .how { margin-top: clamp(80px, 10vw, 150px); }
 .how .media { grid-column: 1 / span 5; }
 .how .media .ph { aspect-ratio: .9 / 1; }
+.how-ph img { object-position: 50% 35%; }
 .how .copy { grid-column: 7 / span 6; padding-right: 8%; }
 .how .copy h2 { margin: 24px 0 26px; }
 .how .copy .lead { margin-top: 0; max-width: 40ch; }
