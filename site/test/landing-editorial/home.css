@@ -103,8 +103,10 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 
 /* 3. The feeling: the emotional moment, entirely Newsreader */
 .l-feel { margin-top: var(--sec); }
-.l-feel-ph { height: clamp(360px, 62vh, 700px); }
-.l-feel-copy { max-width: 520px; margin: var(--group) auto 0; }
+.l-feel-grid { align-items: center; }
+.l-feel-copy { grid-column: 1 / span 5; max-width: 480px; margin: 0; text-align: left; }
+.l-feel-fig { grid-column: 7 / span 6; }
+.l-feel-ph { height: auto; aspect-ratio: 4 / 5; }
 .l-feel-copy h2 { font-weight: 500; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.03em; color: var(--color-text); }
 .l-feel-copy p { margin-top: 24px; font-size: var(--fs-intro); line-height: 1.55; }
 .l-feel-copy p.end { margin-top: 28px; font-weight: 500; letter-spacing: 0; color: var(--color-text); }
@@ -168,6 +170,8 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 
 /* Tablet */
 @media (max-width: 860px) {
+  .l-feel-fig { margin-top: var(--group); }
+  .l-feel-ph { aspect-ratio: 4 / 3; }
   .l-hero-ph { height: auto; width: 100%; aspect-ratio: 3 / 2; }
   .how .media, .how .copy { grid-column: auto; }
   .how .copy { padding-top: 32px; }
@@ -178,6 +182,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 @media (max-width: 640px) {
   :root { --fs-hero: 40px; --fs-h2: 32px; --fs-product: 24px; }
   .l-hero-ph { aspect-ratio: 4 / 5; }
+  .l-feel-ph { aspect-ratio: 4 / 5; }
   .l-hero-copy h1 { white-space: normal; }
   .l-hero-copy h1 em { display: block; }
   .l-hero-copy .go-sm, .l-cta .go { width: 100%; }
@@ -193,3 +198,4 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-card p.d, .l-duo p, .l-story-copy p, .faq-list p { text-wrap: pretty; }
 .notes blockquote em, .l-story-copy h2 em { font-style: normal; font-weight: inherit; font-variation-settings: normal; font-size: 1em; color: var(--color-brand); }
 .faq-list p, .l-duo p { color: var(--color-text); }
+.l-feel-copy p { text-wrap: pretty; }
