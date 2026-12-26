@@ -51,7 +51,11 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .thumb:hover { opacity: 1; }
 .thumb[aria-current="true"] { opacity: 1; border-color: var(--ink); }
 .thumb:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.main-img { aspect-ratio: 1 / 1.05; background: var(--card); overflow: hidden; }
+.main-img { position: relative; aspect-ratio: 1 / 1.05; background: var(--card); overflow: hidden; }
+/* Before / After pills over the beige band of the before-after photo (bottom 18%) */
+.ba-tags { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 82% 18%; pointer-events: none; }
+.ba-tags[hidden] { display: none; }
+.ba-tags span { grid-row: 2; align-self: center; justify-self: center; padding: 6px 18px; border-radius: 999px; background: rgba(255,255,255,.5); color: var(--blue); font-family: var(--display); font-size: 15px; font-weight: 500; line-height: 1.4; }
 .main-img img { transform-origin: 50% 58%; transition: transform .3s; }
 
 .info { position: sticky; top: 80px; max-width: 460px; padding-bottom: 24px; }
