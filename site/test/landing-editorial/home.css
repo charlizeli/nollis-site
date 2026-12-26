@@ -173,7 +173,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
   .l-feel-fig { margin-top: var(--group); }
   .l-feel-ph { aspect-ratio: 4 / 3; }
   .l-hero-ph { height: auto; width: 100%; aspect-ratio: 3 / 2; }
-  .l-story-ph { height: auto; width: 100%; aspect-ratio: 16 / 10; }
+  .l-story-ph { height: auto; width: 100%; aspect-ratio: 5 / 3; }
   .how .media, .how .copy { grid-column: auto; }
   .how .copy { padding-top: 32px; }
   .l-hero-copy { padding-top: 48px; }
@@ -202,5 +202,6 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-feel-copy p { text-wrap: pretty; }
 
 /* Story photo: wall extended on the left so the group sits right of centre. */
-.l-story-ph img { object-position: 52% 50%; }
-@media (max-width: 860px) { .l-story-ph img { object-position: 76% 50%; } }
+@media (min-width: 861px) { .l-story-ph { height: clamp(400px, 44vw, 680px); } }
+.l-story-ph img { object-position: 80% 100%; }
+@media (max-width: 860px) { .l-story-ph img { object-position: 78% 100%; } }
