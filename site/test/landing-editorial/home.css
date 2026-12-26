@@ -221,6 +221,11 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 }
 @media (min-width: 1025px) and (max-width: 1279px) { .l-story-ph img { object-position: 58% 35%; } }
 
-/* Hero: a little more room above the pumps. */
-.l-hero-ph img { object-position: 50% 40.5%; }
+/* Hero (desktop): photo inset to the page's text column so the bottles read smaller / more zoomed out.
+   Tablet and mobile stay full-bleed. Crop leaves room above the pumps. */
+.l-hero-ph img { object-position: 50% 42%; }
+@media (min-width: 1025px) {
+  .l-hero > figure { width: calc(100% - 2 * var(--pad)); max-width: calc(1280px - 2 * var(--pad)); margin-left: auto; margin-right: auto; }
+  .l-hero-ph { height: clamp(420px, 66vh, 700px); }
+}
 @media (max-width: 640px) { .l-hero-ph img { object-position: 50% 39%; } }
