@@ -67,27 +67,14 @@
             </ul>
           </div>
         </details>
-        <details>
+        <details id="full-list">
           <summary>Full ingredient list</summary>
           <div class="body"><p>Aqua, Dimethicone, Isododecane, Dimethiconol, Polyquaternium-32, Betaine, Paraffinum Liquidum, Hydrolyzed Wheat Protein, PPG-1 Trideceth-6, Fragrance, Phenoxyethanol, Caprylyl Glycol, Polyquaternium-10, Chlorphenesin, Sorbitan Oleate, Sodium Benzoate, Tetrasodium EDTA</p></div>
         </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="benefits" aria-label="Key benefits">
-    <div class="wrap">
-      <div class="benefit">
-        <h3>Deeply hydrated</h3>
-        <p>Draws in moisture, so hair feels full and supple.</p>
-      </div>
-      <div class="benefit">
-        <h3>Smooth, less frizz</h3>
-        <p>Tames frizz and flyaways for a softer finish.</p>
-      </div>
-      <div class="benefit">
-        <h3>Protected every day</h3>
-        <p>A light, no-rinse layer that guards against damage.</p>
+        <details>
+          <summary>Delivery &amp; returns</summary>
+          <div class="body"><p><span class="todo">Placeholder</span>Shipping times, costs and the returns policy to be confirmed before launch.</p></div>
+        </details>
       </div>
     </div>
   </section>
@@ -102,6 +89,7 @@
         <li><b>Betaine</b><span>A natural amino acid that draws in moisture.</span></li>
         <li><b>Dimethicone</b><span>Forms a light, protective layer.</span></li>
       </ul>
+      <a class="sci-more" href="#full-list">View full ingredient list &#8599;</a>
     </div>
     <figure class="science-media"><img src="../../assets/conditioner/conditioner-texture.webp" alt="A smear of the white leave-in conditioner on a cream surface" loading="lazy"></figure>
   </section>
@@ -163,36 +151,18 @@
     </div>
   </section>
 
-  <section class="cross wrap" id="routine" aria-label="Complete your routine">
-    <h2>Complete your routine</h2>
-    <article class="cross-card">
-      <a class="cross-img" href="../scalp-balance-pdp/" aria-label="Scalp Balance"><img src="../../assets/scalp-balance/product.webp" alt="Nollis Scalp Balance bottle, 500 ml" loading="lazy"></a>
-      <div class="cross-text">
-        <h3><a href="../scalp-balance-pdp/">Scalp Balance</a></h3>
-        <p>A cooling charcoal treatment for the scalp. It helps lift excess oil and soothe, so roots feel fresh. Use it in the shower, before the leave-in.</p>
-        <span class="size">500 ml</span>
-      </div>
-      <div class="cross-buy">
-        <span class="price">&euro;55</span>
-        <button type="button" class="btn btn-outline">Add to bag &mdash; &euro;55</button>
-      </div>
-    </article>
-    <!-- BUNDLE: proposed routine price from the creative brief (EUR 89 vs EUR 103 separately). Test against margins before launch. -->
-    <div class="bundle">
-      <div class="bundle-head">
-        <h3>The Nollis routine</h3>
-        <p>Everything your roots and lengths need.</p>
-      </div>
-      <dl class="bundle-lines">
-        <div><dt>Scalp Balance</dt><dd>&euro;55</dd></div>
-        <div><dt>Leave-in Conditioner</dt><dd>&euro;48</dd></div>
-        <div><dt>Purchased separately</dt><dd>&euro;103</dd></div>
-        <div class="total"><dt>Routine price</dt><dd>&euro;89</dd></div>
-      </dl>
-      <div class="bundle-buy">
-        <span class="save">Save &euro;14 &middot; approximately 14%</span>
-        <button type="button" class="btn">Add both to bag &mdash; &euro;89</button>
-      </div>
+  <!-- BETTER TOGETHER: one image, one proposition, one CTA (brief). Proposed routine price EUR 89 vs EUR 103 separately: test against margins.
+       Photo reuses the homepage hero shot (both bottles on the blue tiles) until a dedicated routine shot exists. -->
+  <section class="routine wrap" id="routine" aria-label="Better together">
+    <figure class="routine-media"><img src="../../assets/landing/shower.webp" style="object-position: 50% 50%" alt="Nollis Scalp Balance and the leave-in conditioner side by side on a shelf against blue bathroom tiles" loading="lazy"></figure>
+    <div class="routine-copy">
+      <h2>Better together.</h2>
+      <p class="r-name">The Nollis routine</p>
+      <p>Fresh roots in the shower. Soft, manageable lengths afterwards.</p>
+      <p class="r-pair">Scalp Balance + Leave-in Conditioner</p>
+      <p class="r-deal"><s>&euro;103</s> <b>&euro;89</b> <span>&middot; Save &euro;14</span></p>
+      <button type="button" class="btn">Add both to bag &mdash; &euro;89</button>
+      <a class="r-link" href="../scalp-balance-pdp/">Shop Scalp Balance separately &#8599;</a>
     </div>
   </section>
 
@@ -234,6 +204,16 @@
       }).observe(btn);
     }
   })();
+</script>
+<script>
+  document.querySelectorAll('.sci-more').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var d = document.getElementById('full-list');
+      if (!d) return;
+      e.preventDefault(); d.open = true;
+      d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
 </script>
 </body>
 </html>
