@@ -8,7 +8,7 @@
 .l-hero .fig { max-width: 1280px; margin-left: auto; margin-right: auto; }
 .l-hero-copy { margin-top: clamp(24px, 2.6vw, 36px); align-items: start; }
 .l-hero-copy .label { grid-column: 1 / span 3; padding-top: 12px; }
-.l-hero-copy h1 { grid-column: 4 / span 6; font-size: clamp(36px, 4.4vw, 62px); line-height: 1; letter-spacing: -.03em; }
+.l-hero-copy h1 { grid-column: 4 / span 6; font-size: clamp(34px, 4vw, 58px); line-height: 1.02; letter-spacing: -.04em; }
 .l-hero-copy .aside { grid-column: 10 / span 3; padding-top: 8px; }
 .l-hero-copy .aside .lead { margin-top: 0; font-size: 15px; }
 .go-sm { display: inline-block; margin-top: 22px; padding: 13px 26px; background: var(--blue); color: var(--on-blue); font-size: 14.5px; font-weight: 500; letter-spacing: .01em; transition: background .2s; }
@@ -18,8 +18,8 @@
 .l-phil { margin-top: clamp(64px, 8vw, 112px); }
 .l-phil .label { justify-content: center; }
 .l-statement {
-  font-family: var(--serif); font-weight: 400; text-align: center; text-wrap: balance;
-  font-size: clamp(28px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -.025em;
+  font-family: var(--display); font-weight: 500; text-align: center; text-wrap: balance;
+  font-size: clamp(26px, 2.9vw, 42px); line-height: 1.1; letter-spacing: -.035em;
   max-width: 16em; margin: 18px auto 0;
 }
 .l-duo { margin-top: clamp(36px, 4.5vw, 64px); align-items: start; }
@@ -27,7 +27,7 @@
 .l-duo .b { grid-column: 7 / span 4; margin-top: clamp(32px, 6vw, 88px); }
 .l-duo .a .ph { aspect-ratio: .82 / 1; }
 .l-duo .b .ph { aspect-ratio: 1 / 1.02; }
-.l-duo h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 1.9vw, 26px); letter-spacing: -.02em; line-height: 1.1; margin-top: 16px; }
+.l-duo h3 { font-family: var(--display); font-weight: 500; font-size: clamp(19px, 1.6vw, 22px); letter-spacing: -.02em; line-height: 1.1; margin-top: 16px; }
 .l-duo p { margin-top: 8px; max-width: 38ch; color: var(--muted); }
 .l-summary { font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 2vw, 27px); line-height: 1.25; letter-spacing: -.015em; text-align: center; text-wrap: balance; max-width: 28em; margin: clamp(48px, 6vw, 84px) auto 0; }
 .l-summary em { font-style: italic; }
@@ -44,15 +44,15 @@
 .l-card:hover .ph img { transform: scale(1.03); }
 .l-card .meta { padding-top: 16px; display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: baseline; }
 .l-card .kind { grid-column: 1 / -1; font-size: 13px; letter-spacing: .01em; color: var(--blue); }
-.l-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -.025em; line-height: 1.05; }
-.l-card .price { font-family: var(--serif); font-size: 22px; font-weight: 400; }
+.l-card h3 { font-family: var(--display); font-weight: 500; font-size: clamp(21px, 1.9vw, 26px); letter-spacing: -.03em; line-height: 1.05; }
+.l-card .price { font-family: var(--display); font-size: 20px; font-weight: 500; }
 .l-card p.d { grid-column: 1 / -1; max-width: 44ch; color: var(--muted); margin-top: 6px; }
 .l-card .link { grid-column: 1 / -1; justify-self: start; margin-top: 12px; }
 
 /* Closing call to action */
 .l-cta { margin-top: clamp(64px, 8vw, 112px); padding: clamp(48px, 6vw, 84px) 0 0; border-top: 1px solid var(--line); text-align: center; }
 .l-cta .label { justify-content: center; }
-.l-cta h2 { font-size: clamp(30px, 3.6vw, 52px); letter-spacing: -.03em; line-height: 1.05; margin: 18px auto 0; max-width: 14em; text-wrap: balance; }
+.l-cta h2 { font-size: clamp(28px, 3.2vw, 46px); letter-spacing: -.035em; line-height: 1.05; margin: 18px auto 0; max-width: 14em; text-wrap: balance; }
 .l-cta .go {
   display: inline-block; margin-top: 30px; padding: 15px 36px; background: var(--blue); color: var(--on-blue);
   font-size: 15px; font-weight: 500; letter-spacing: .01em; transition: background .2s;
