@@ -219,3 +219,6 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
   .l-story-copy h2 { font-size: clamp(30px, 3.2vw, 42px); }
 }
 @media (min-width: 1025px) and (max-width: 1279px) { .l-story-ph img { object-position: 58% 35%; } }
+
+/* Hero: a little more room above the pumps. */
+.l-hero-ph img { object-position: 50% 40.5%; }
