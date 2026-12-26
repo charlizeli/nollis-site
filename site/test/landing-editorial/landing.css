@@ -12,7 +12,7 @@
 .l-hero-copy .aside .lead { margin-top: 0; font-size: 15.5px; }
 .l-hero-copy .aside .lead.sub { margin-top: 10px; color: var(--muted); }
 .go-sm { display: inline-block; margin-top: 22px; padding: 13px 26px; background: var(--blue); color: var(--on-blue); font-size: 14.5px; font-weight: 500; letter-spacing: .01em; transition: background .2s; }
-.go-sm:hover { background: #4b5d82; }
+.go-sm:hover { background: #4a5874; }
 
 /* Philosophy */
 .l-phil { margin-top: clamp(64px, 8vw, 112px); }
@@ -85,7 +85,7 @@
   display: inline-block; margin-top: 28px; padding: 15px 36px; background: var(--blue); color: var(--on-blue);
   font-size: 15px; font-weight: 500; letter-spacing: .01em; transition: background .2s;
 }
-.l-cta .go:hover { background: #4b5d82; }
+.l-cta .go:hover { background: #4a5874; }
 
 /* Footer: newsletter, link columns, small print */
 .l-footer { margin-top: clamp(72px, 9vw, 128px); padding: clamp(32px, 4vw, 52px) 0 24px; }

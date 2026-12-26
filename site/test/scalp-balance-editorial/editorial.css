@@ -7,7 +7,7 @@
   --ink: #303D53;      /* headings: deep ink blue */
   --text: #404958;     /* body: soft blue charcoal */
   --muted: #626C7C;    /* captions: muted slate */
-  --blue: #5C6F94;     /* Nollis blue */
+  --blue: #596986;     /* Nollis blue */
   --on-blue: #fbf9f4;
   --line: #D5D5D0;       /* misty grey */
   --serif: 'Newsreader', 'Times New Roman', serif;
@@ -75,7 +75,7 @@ section { padding: 0; }
   background: var(--blue); color: var(--on-blue); font: inherit; font-size: 14px; letter-spacing: .01em;
   border: 0; cursor: pointer; transition: background .2s;
 }
-.btn-add:hover { background: #4b5d82; }
+.btn-add:hover { background: #4a5874; }
 .points { max-width: 320px; margin-top: 20px; border-top: 1px solid var(--line); }
 .points li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .buybox + .link { margin-top: 22px; }
@@ -173,7 +173,7 @@ details.full p { margin-top: 18px; font-size: 13.5px; color: var(--muted); line-
   background: var(--blue); color: var(--on-blue); font-size: 14px; letter-spacing: .01em;
   transition: background .2s;
 }
-.buy .add:hover { background: #4b5d82; }
+.buy .add:hover { background: #4a5874; }
 .buy .media { grid-column: 7 / span 5; }
 .buy .media .ph { aspect-ratio: 1 / 1; }
 
