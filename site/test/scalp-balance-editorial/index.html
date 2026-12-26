@@ -29,6 +29,15 @@
         <p class="label"><i>01</i> / Rinse-off treatment</p>
         <h1>Scalp Balance</h1>
         <p class="lead">A cooling charcoal treatment for oily roots and a tight scalp.</p>
+        <div class="buybox" id="buybox">
+          <div class="price-row"><span>500 ml / 16.9 fl oz</span><span class="price">&euro;55</span></div>
+          <button type="button" class="btn-add"><span>Add to bag</span><span>+</span></button>
+        </div>
+        <ul class="points">
+          <li>Lifts oil and build-up, so roots feel light.</li>
+          <li>Cools and soothes a tight, uncomfortable scalp.</li>
+          <li>Conditions lengths so they&rsquo;re easier to comb.</li>
+        </ul>
         <a class="link" href="#formula">Discover the treatment &#8599;</a>
       </div>
       <figure class="media">
@@ -160,6 +169,24 @@
     </nav>
   </div>
 </footer>
+
+<div class="sticky-bar" id="sticky-bar" aria-hidden="true">
+  <div class="name">Scalp Balance<small>500 ml &middot; &euro;55</small></div>
+  <button type="button" class="btn-add" tabindex="-1"><span>Add to bag</span></button>
+</div>
+
+<script>
+  (function () {
+    var box = document.getElementById('buybox'), bar = document.getElementById('sticky-bar');
+    if (!box || !bar || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (e) {
+      var gone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+      bar.classList.toggle('is-on', gone);
+      bar.setAttribute('aria-hidden', gone ? 'false' : 'true');
+      bar.querySelector('button').tabIndex = gone ? 0 : -1;
+    }).observe(box);
+  })();
+</script>
 
 </body>
 </html>
