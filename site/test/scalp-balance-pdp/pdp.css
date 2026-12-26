@@ -140,6 +140,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .sci-list span { color: var(--text); }
 .science-media { aspect-ratio: 1 / .92; overflow: hidden; background: var(--card); }
 .science.flip .science-media { order: -1; }
+.experience.flip .exp-media { order: 2; }
 
 /* Complete your routine */
 .cross { margin-top: clamp(40px, 5vw, 64px); padding-top: 26px; padding-bottom: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
@@ -207,6 +208,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
   .profile > div { grid-template-columns: 110px 1fr; }
   .routine-copy .btn { width: 100%; }
   .science.flip .science-media { order: 0; }
+  .experience.flip .exp-media { order: 0; }
   .sci-list li { grid-template-columns: 110px 1fr; }
   .cross-card { grid-template-columns: 88px 1fr; gap: 16px; }
   .cross-img { width: 88px; height: 88px; }
