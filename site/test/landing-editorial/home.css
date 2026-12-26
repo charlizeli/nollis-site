@@ -2,19 +2,19 @@
    Scoped to this page: other test pages keep the shared type.css look.
 
    Type: Instrument Sans (primary) + Newsreader (selected italic emphasis, emotional statements, testimonial).
-   Colour: three principal colours + white. Dividers and secondary text are the charcoal at reduced opacity.
+   Colour: oat milk #F5F2EC, warm graphite #484541, Nollis blue #5C6F94, linen #E3DFD7 dividers (+ white on buttons). Secondary text is the graphite at 80%.
    Grid: 12 columns, 1280px max, 24-32px gutters. */
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=swap');
 
 :root {
   /* Colour */
-  --color-background: #F8F7F4;
-  --color-text: #414344;
-  --color-brand: #5C6F94;
+  --color-background: #F5F2EC;   /* oat milk */
+  --color-text: #484541;         /* warm graphite */
+  --color-brand: #5C6F94;        /* Nollis blue */
   --color-white: #FFFFFF;
-  --color-text-soft: rgba(65, 67, 68, .8);     /* secondary copy: 5.3:1 on the background */
-  --color-divider: rgba(65, 67, 68, .14);
-  --color-wash: rgba(65, 67, 68, .06);         /* image placeholder behind photos */
+  --color-text-soft: rgba(72, 69, 65, .8);     /* secondary copy: the graphite at 80% */
+  --color-divider: #E3DFD7;                     /* linen */
+  --color-wash: rgba(72, 69, 65, .06);         /* image placeholder behind photos */
 
   /* Typography */
   --font-sans: 'Instrument Sans', 'DM Sans', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
