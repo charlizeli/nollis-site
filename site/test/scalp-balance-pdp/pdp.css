@@ -1,6 +1,6 @@
 /* Product page (PDP) direction: clean, functional, structured.
    Shares tokens with the editorial page but is deliberately plainer. Test only. */
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Sans:wght@400;500;600&family=Outfit:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=DM+Sans:wght@400;500;600&family=Outfit:wght@600&display=swap');
 
 :root {
   --bg: #efeae0;
@@ -26,7 +26,7 @@ a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 button { font: inherit; color: inherit; }
 .wrap { padding-left: var(--pad); padding-right: var(--pad); max-width: 1240px; margin: 0 auto; }
-h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.035em; line-height: 1.08; }
+h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
 h2 { font-size: clamp(24px, 2.2vw, 30px); }
 section[id] { scroll-margin-top: 80px; }
 
@@ -38,7 +38,7 @@ section[id] { scroll-margin-top: 80px; }
 .main-nav a:hover { opacity: .6; }
 .main-nav a[aria-current] { border-bottom-color: var(--ink); }
 .logo { font-family: 'Outfit', var(--sans); font-size: 26px; font-weight: 600; letter-spacing: .01em; line-height: 1; color: var(--blue); text-transform: lowercase; }
-h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--blue); letter-spacing: -.02em; font-size: 1.08em; }
+h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; font-optical-sizing: none; font-variation-settings: 'opsz' 24; color: var(--blue); letter-spacing: -.02em; font-size: 1.08em; }
 .bag { font-size: 14px; }
 .bag:hover { opacity: .55; }
 
@@ -119,7 +119,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; 
 .review:first-child { padding-left: 0; }
 .review + .review { border-left: 1px solid var(--line); }
 .review .tag { font-size: 12.5px; letter-spacing: .01em; color: var(--muted); }
-.review p { font-family: var(--sans); font-weight: 400; font-size: 16.5px; line-height: 1.55; }
+.review p { font-family: var(--serif); font-weight: 400; font-size: 18.5px; line-height: 1.4; letter-spacing: -.005em; }
 .review cite { font-style: normal; font-size: 14px; color: var(--muted); margin-top: auto; }
 
 /* FAQ */

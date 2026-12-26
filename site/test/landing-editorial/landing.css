@@ -29,7 +29,7 @@
 .l-duo .b .ph { aspect-ratio: 1 / 1.02; }
 .l-duo h3 { font-family: var(--display); font-weight: 500; font-size: clamp(19px, 1.6vw, 22px); letter-spacing: -.02em; line-height: 1.1; margin-top: 16px; }
 .l-duo p { margin-top: 8px; max-width: 38ch; color: var(--muted); }
-.l-summary { font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 2vw, 27px); line-height: 1.25; letter-spacing: -.015em; text-align: center; text-wrap: balance; max-width: 28em; margin: clamp(48px, 6vw, 84px) auto 0; }
+.l-summary { font-family: var(--sans); font-weight: 400; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; letter-spacing: -.01em; text-align: center; text-wrap: balance; max-width: 28em; margin: clamp(48px, 6vw, 84px) auto 0; }
 .l-summary em { font-style: italic; }
 
 /* Range */

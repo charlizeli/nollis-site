@@ -1,6 +1,6 @@
 /* Editorial direction for the scalp treatment page (test only).
    Self-contained: does not use css/base.css. */
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Sans:wght@400;500;600&family=Outfit:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=DM+Sans:wght@400;500;600&family=Outfit:wght@600&display=swap');
 
 :root {
   --bg: #efeae0;
@@ -36,7 +36,7 @@ ol, ul { list-style: none; }
 /* Small type */
 .label { font-size: 13px; letter-spacing: .01em; color: var(--muted); display: flex; gap: 10px; }
 .label i { font-style: normal; color: var(--blue); }
-h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; }
+h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.045em; line-height: 1.05; }
 h1 { font-size: clamp(34px, 3.5vw, 50px); }
 h2 { font-size: clamp(28px, 2.7vw, 38px); }
 .lead { max-width: 34ch; margin-top: 18px; font-size: 15px; line-height: 1.6; }
@@ -55,7 +55,7 @@ h2 { font-size: clamp(28px, 2.7vw, 38px); }
   height: 60px;
 }
 .logo { font-family: 'Outfit', var(--sans); font-size: 26px; font-weight: 600; letter-spacing: .01em; line-height: 1; color: var(--blue); text-transform: lowercase; }
-h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--blue); letter-spacing: -.02em; font-size: 1.08em; }
+h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; font-optical-sizing: none; font-variation-settings: 'opsz' 24; color: var(--blue); letter-spacing: -.02em; font-size: 1.08em; }
 .main-nav { display: flex; gap: 32px; font-size: 13.5px; }
 .main-nav a:hover, .bag:hover { opacity: .55; }
 .bag { justify-self: end; font-size: 13.5px; }
@@ -143,7 +143,7 @@ details.full p { margin-top: 18px; font-size: 13.5px; color: var(--muted); line-
   font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.2vw, 30px);
   line-height: 1.25; letter-spacing: -.015em; max-width: 26em; margin: 20px auto 0; text-wrap: balance;
 }
-.notes blockquote em { font-style: italic; font-weight: 400; }
+.notes blockquote em { font-style: italic; font-weight: 500; font-optical-sizing: none; font-variation-settings: 'opsz' 24; }
 .notes cite { display: block; margin-top: 18px; font-style: normal; font-size: 13.5px; color: var(--muted); }
 
 /* FAQ */
