@@ -15,10 +15,7 @@
 .go-sm:hover { background: #3d4e70; }
 
 /* Philosophy */
-.l-phil { margin-top: clamp(64px, 8vw, 112px); padding: clamp(52px, 6.5vw, 92px) 0; background: var(--blue); color: var(--on-blue); }
-.l-phil .label, .l-phil .label i { color: rgba(239,234,224,.75); }
-.l-phil h2 em, .l-phil h3 { color: var(--on-blue); }
-.l-phil .l-duo p, .l-phil .l-summary, .l-phil figcaption { color: rgba(239,234,224,.85); }
+.l-phil { margin-top: clamp(64px, 8vw, 112px); }
 .l-phil .label { justify-content: center; }
 .l-statement {
   font-family: var(--serif); font-weight: 300; text-align: center; text-wrap: balance;
