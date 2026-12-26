@@ -1,0 +1,102 @@
+/* Nollis brand theme for the product pages (test only). Loaded last, after pdp.css and type.css.
+   Same system as the homepage (landing-editorial/home.css):
+   Space Grotesk 500 for headings, product names, prices and quotes; JetBrains Mono for body, navigation, buttons and labels;
+   Outfit 600 logo. Colours: oat milk #F5F2EC, warm graphite #484541, Nollis blue #5C6F94, linen #E3DFD7.
+   Space Grotesk has no italic, so emphasis is Nollis blue only. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..600&family=JetBrains+Mono:wght@400..600&display=swap');
+
+:root {
+  --color-background: #F5F2EC;
+  --color-text: #484541;
+  --color-brand: #5C6F94;
+  --color-white: #FFFFFF;
+  --color-text-soft: rgba(72, 69, 65, .8);
+  --color-divider: #E3DFD7;
+  --color-wash: rgba(72, 69, 65, .06);
+
+  --font-display: 'Space Grotesk', 'DM Sans', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --fs-hero: clamp(38px, 4.2vw, 60px);
+  --fs-h2: clamp(30px, 3vw, 42px);
+  --fs-product: clamp(23px, 2vw, 26px);
+  --fs-intro: 16px;
+  --fs-body: 15px;
+  --fs-nav: 14px;
+  --fs-cta: 14px;
+  --fs-label: 12px;
+
+  --bg: var(--color-background);
+  --ink: var(--color-text);
+  --text: var(--color-text);
+  --muted: var(--color-text-soft);
+  --line: var(--color-divider);
+  --card: var(--color-wash);
+  --blue: var(--color-brand);
+  --blue-dark: var(--color-brand);
+  --on-blue: var(--color-white);
+  --sans: var(--font-body);
+  --display: var(--font-display);
+  --serif: var(--font-display);
+}
+@media (max-width: 700px) { :root { --fs-h2: 32px; --fs-product: 24px; } }
+
+body { font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.65; letter-spacing: 0; color: var(--color-text); background: var(--color-background); }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+.logo { font-family: 'Outfit', var(--font-display); font-size: 28px; font-weight: 600; }
+.site-footer .logo { font-size: 22px; }
+
+/* Headings: Space Grotesk 500. Emphasis = blue, upright */
+h1, h2, h3, .price, .review p { font-family: var(--font-display); font-weight: 500; }
+h1, h2 { letter-spacing: -.03em; line-height: 1.1; }
+h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; font-size: 1em; letter-spacing: inherit; line-height: inherit; color: var(--color-brand); }
+.info h1 { font-size: clamp(30px, 2.9vw, 38px); }
+.exp-copy h2, .science h2, .routine-copy h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.12; }
+.sec-head h2 { font-size: clamp(28px, 2.6vw, 36px); }
+.price { font-size: var(--fs-product); letter-spacing: -.02em; }
+.cross-buy .price { font-size: 22px; }
+
+/* Navigation, labels, small print: mono */
+.main-nav, .bag { font-size: var(--fs-nav); font-weight: 400; }
+.kind { font-size: 14px; }
+.size, .usage, .note, .review .tag, .review cite, .todo { font-size: 13px; }
+.review cite { color: var(--color-text-soft); }
+
+/* Body copy */
+.desc.lead { font-size: var(--fs-intro); line-height: 1.65; color: var(--color-text); }
+.desc, .exp-copy > p, .science p, .profile, .sci-list span { font-size: var(--fs-body); line-height: 1.65; }
+.profile dt { color: var(--color-text-soft); }
+.sci-list b, .ingredients b { font-family: var(--font-display); font-weight: 500; font-size: 19px; letter-spacing: -.01em; }
+.acc summary, .faq summary { font-size: var(--fs-body); font-weight: 500; }
+.acc .body, .faq p { font-size: 14px; line-height: 1.65; color: var(--color-text); }
+.ing b { font-family: var(--font-body); font-weight: 500; }
+.review p { font-size: 20px; line-height: 1.35; letter-spacing: -.01em; color: var(--color-text); }
+.routine-copy p { font-size: var(--fs-body); }
+.routine-copy .r-name { font-family: var(--font-display); font-weight: 500; font-size: 22px; letter-spacing: -.015em; }
+.routine-copy .r-deal { font-family: var(--font-display); font-weight: 500; }
+.routine-copy .r-deal s { font-weight: 400; }
+.routine-copy .r-deal span { font-family: var(--font-body); font-size: 13px; letter-spacing: 0; }
+
+/* Links and buttons: one filled primary CTA (52px, white on blue), blue underlined text links */
+.btn {
+  height: 52px; border-radius: 2px; background: var(--color-brand); color: var(--color-white);
+  font-size: var(--fs-cta); font-weight: 500; letter-spacing: .005em; transition: opacity .2s;
+}
+.btn:hover { background: var(--color-brand); opacity: .88; }
+.sticky-bar .btn { font-size: var(--fs-cta); }
+.sticky-bar .name { font-family: var(--font-display); font-weight: 500; font-size: 16px; }
+.sticky-bar .name small { font-family: var(--font-body); font-size: 12px; }
+.r-link, .sci-more { font-size: var(--fs-cta); font-weight: 500; color: var(--color-brand); }
+.acc summary::after, .faq summary::after { color: var(--color-brand); }
+
+/* Footer */
+.footer-inner { font-size: 13px; }
+.desc, .desc.lead { max-width: none; text-wrap: pretty; }
+
+/* Same page width and header as the homepage, so nothing jumps when moving between them */
+.wrap { max-width: 1280px; }
+.site-header { border-bottom: 0; }
+.header-inner { display: grid; grid-template-columns: 1fr auto 1fr; height: 60px; }
+.main-nav { gap: 32px; justify-self: center; }
+.bag { justify-self: end; }
+@media (min-width: 861px) { .main-nav { display: flex; } }
+@media (max-width: 860px) { .header-inner { grid-template-columns: 1fr auto; } }

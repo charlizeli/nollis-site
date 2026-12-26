@@ -1,0 +1,224 @@
+/* Homepage art-direction pass (test only). Loaded last on landing-editorial, after type.css.
+   Scoped to this page: other test pages keep the shared type.css look.
+
+   Type: Space Grotesk 500 (logo excepted: Outfit 600) for headings, product names and quotes; JetBrains Mono for body, navigation, buttons and labels,
+   echoing the monospaced type on the bottle labels. Space Grotesk has no italic, so emphasis is Nollis blue only.
+   Colour: oat milk #F5F2EC, warm graphite #484541, Nollis blue #5C6F94, linen #E3DFD7 dividers (+ white on buttons). Secondary text is the graphite at 80%.
+   Grid: 12 columns, 1280px max, 24-32px gutters. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..600&family=JetBrains+Mono:wght@400..600&display=swap');
+
+:root {
+  /* Colour */
+  --color-background: #F5F2EC;   /* oat milk */
+  --color-text: #484541;         /* warm graphite */
+  --color-brand: #5C6F94;        /* Nollis blue */
+  --color-white: #FFFFFF;
+  --color-text-soft: rgba(72, 69, 65, .8);     /* secondary copy: the graphite at 80% */
+  --color-divider: #E3DFD7;                     /* linen */
+  --color-wash: rgba(72, 69, 65, .06);         /* image placeholder behind photos */
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'DM Sans', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --fs-hero: clamp(38px, 4.2vw, 60px);
+  --fs-h2: clamp(30px, 3vw, 42px);
+  --fs-product: clamp(23px, 2vw, 26px);
+  --fs-caption-title: clamp(21px, 1.7vw, 24px);
+  --fs-intro: 16px;
+  --fs-body: 15px;
+  --fs-nav: 14px;
+  --fs-cta: 14px;
+  --fs-label: 12px;
+  --fs-quote: clamp(24px, 2.5vw, 32px);
+
+  /* Spacing */
+  --pad: clamp(20px, 3vw, 40px);
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --sec: clamp(56px, 8vw, 112px);     /* major sections */
+  --group: clamp(40px, 4vw, 56px);    /* related content groups */
+
+  /* Map the shared stylesheet tokens onto the new ones */
+  --bg: var(--color-background);
+  --ink: var(--color-text);
+  --text: var(--color-text);
+  --muted: var(--color-text-soft);
+  --line: var(--color-divider);
+  --card: var(--color-wash);
+  --blue: var(--color-brand);
+  --on-blue: var(--color-white);
+  --sans: var(--font-body);
+  --display: var(--font-display);
+  --serif: var(--font-display);
+  --heading-track: -.03em;
+}
+
+body { font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.65; letter-spacing: 0; color: var(--color-text); background: var(--color-background); }
+h1, h2, h3, blockquote, .price, .l-statement { font-family: var(--font-display); }
+.logo { font-family: 'Outfit', var(--font-display); font-size: 28px; font-weight: 600; }
+.site-footer .logo, .lf-bottom .logo { font-size: 22px; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+a:focus-visible { border-radius: 1px; }
+
+/* Headings: regular weight, confident sans; serif only for selected italic emphasis */
+h1, h2 { font-weight: 500; }
+h3 { font-weight: 500; letter-spacing: -.015em; }
+h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-weight: inherit; font-size: 1em; letter-spacing: inherit; line-height: inherit; color: var(--color-brand); }
+
+/* Buttons: one primary filled CTA; everything secondary is an underlined text link */
+.go-sm, .l-cta .go {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  height: 52px; padding: 0 40px; border-radius: 2px;
+  background: var(--color-brand); color: var(--color-white);
+  font-size: var(--fs-cta); font-weight: 500; letter-spacing: .005em; transition: opacity .2s;
+}
+.go-sm:hover, .l-cta .go:hover { background: var(--color-brand); opacity: .88; }
+.link, .go-card {
+  color: var(--color-brand); font-size: var(--fs-cta); font-weight: 500;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; border-bottom: 0;
+}
+.go-card {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; margin-top: 12px;
+  background: none; padding: 0; width: auto; height: auto;
+}
+.go-card::after { content: '\2192'; font-size: .95em; text-decoration: none; display: inline-block; transition: transform .2s; }
+.go-card:hover { background: none; opacity: .75; }
+.go-card:hover::after { transform: translateX(3px); }
+
+/* 1. Hero: full-bleed photo, then a centred brand statement with an immediate CTA */
+.l-hero-ph { height: clamp(440px, 72vh, 800px); }
+.l-hero-copy { display: block; margin-top: 0; padding-top: clamp(48px, 5.6vw, 80px); text-align: center; }
+.l-hero-copy h1 { grid-column: auto; font-size: var(--fs-hero); line-height: 1.08; letter-spacing: -.03em; white-space: nowrap; }
+.l-hero-copy .lead { max-width: 540px; margin: 24px auto 0; font-size: var(--fs-intro); line-height: 1.5; color: var(--color-text); text-wrap: balance; }
+.l-hero-copy .go-sm { margin-top: 28px; }
+
+/* 2. Scalp and lengths: centred heading, two identical images on one top edge, aligned captions */
+.l-phil { margin-top: var(--sec); }
+.l-statement { max-width: 17em; margin: 0 auto; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.l-duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); max-width: 1080px; margin: var(--group) auto 0; align-items: start; }
+.l-duo .a, .l-duo .b { grid-column: auto; margin-top: 0; }
+.l-duo .a .ph, .l-duo .b .ph { aspect-ratio: 4 / 5; }
+.l-duo h3 { margin-top: 20px; font-size: var(--fs-caption-title); line-height: 1.2; }
+.l-duo p { margin-top: 8px; max-width: 34em; font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-soft); }
+.l-summary { max-width: 26em; margin: var(--group) auto 0; font-size: var(--fs-intro); line-height: 1.5; color: var(--color-text); text-wrap: balance; }
+
+/* 3. The feeling: the emotional moment, entirely Newsreader */
+.l-feel { margin-top: var(--sec); }
+.l-feel-grid { align-items: center; }
+.l-feel-copy { grid-column: 1 / span 5; max-width: 480px; margin: 0; text-align: left; }
+.l-feel-fig { grid-column: 7 / span 6; }
+.l-feel-ph { height: auto; aspect-ratio: 4 / 5; }
+.l-feel-copy h2 { font-weight: 500; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.03em; color: var(--color-text); }
+.l-feel-copy p { margin-top: 24px; font-size: var(--fs-intro); line-height: 1.55; }
+.l-feel-copy p.end { margin-top: 28px; font-weight: 500; letter-spacing: 0; color: var(--color-text); }
+
+/* 4. Collection: centred introduction, two large equal products, text-link CTAs */
+.l-range { margin-top: var(--sec); }
+.l-range-head { display: block; margin-bottom: var(--group); text-align: center; }
+.l-range-head h2 { font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.03em; }
+.l-range-head p.lead { max-width: 34em; margin: 20px auto 0; font-size: var(--fs-intro); line-height: 1.5; text-wrap: balance; color: var(--color-text); }
+.l-range-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); max-width: none; margin: 0; }
+.l-card { display: flex; flex-direction: column; }
+.l-card .ph { aspect-ratio: 1 / 1; }
+.l-card .ph img { object-position: 50% 50%; }
+.l-card .meta { display: flex; flex-direction: column; align-items: stretch; flex: 1; padding-top: 24px; }
+.l-card .num { font-size: var(--fs-label); letter-spacing: .01em; color: var(--color-text-soft); }
+.l-card .title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 12px; }
+.l-card h3 { font-size: var(--fs-product); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+.l-card .price { font-size: var(--fs-product); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+.l-card p.d { flex: 1; max-width: 32em; margin-top: 20px; font-size: var(--fs-body); line-height: 1.6; color: var(--color-text); }
+
+/* 5. Routine: on the 12-column grid (6 + 5) */
+.how { margin-top: var(--sec); }
+.how .media { grid-column: 1 / span 6; }
+.how .media .ph { aspect-ratio: 1 / 1; }
+.how .copy { grid-column: 8 / span 5; padding-right: 0; }
+.how .copy h2 { margin: 0 0 20px; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.03em; }
+.how .copy .lead { text-wrap: balance; max-width: 28em; font-size: var(--fs-intro); line-height: 1.5; }
+.steps li { padding: 16px 0; }
+.steps strong { font-weight: 500; }
+
+/* 6. Testimonial: Newsreader, charcoal */
+.notes { margin-top: var(--sec); padding: clamp(56px, 6.5vw, 96px) 0; }
+.notes blockquote { margin-top: 0; font-weight: 500; font-size: var(--fs-quote); line-height: 1.25; letter-spacing: -.02em; color: var(--color-text); }
+.notes cite { color: var(--color-text-soft); font-size: var(--fs-body); }
+
+/* 7. Story: larger, easier body copy */
+
+/* 8. Questions */
+.faq { margin-top: var(--sec); }
+.faq .head h2 { margin-top: 0; font-size: var(--fs-h2); line-height: 1.15; }
+.faq-list summary { font-size: var(--fs-body); font-weight: 500; }
+.faq-list p { font-size: var(--fs-body); color: var(--color-text-soft); }
+
+/* 9. Close and footer */
+.l-cta { margin-top: var(--sec); }
+.l-cta h2 { margin-top: var(--group); font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.03em; }
+.l-cta .sub { margin-top: 20px; font-size: var(--fs-intro); color: var(--color-text); }
+.l-cta .go { margin-top: 28px; }
+.l-footer { margin-top: var(--sec); }
+.lf-news h3 { font-size: 24px; }
+.lf-cols h4 { font-family: var(--font-body); font-size: var(--fs-label); font-weight: 500; }
+.lf-cols a, .lf-news p { font-size: var(--fs-body); }
+.lf-bottom { font-size: var(--fs-label); }
+.lf-news p, .lf-bottom { color: var(--color-text-soft); }
+.lf-cols a { color: var(--color-text); }
+.main-nav, .bag { font-size: var(--fs-nav); font-weight: 400; }
+
+/* Tablet */
+@media (max-width: 860px) {
+  .l-feel-fig { margin-top: var(--group); }
+  .l-feel-ph { aspect-ratio: 4 / 3; }
+  .l-hero-ph { height: auto; width: 100%; aspect-ratio: 3 / 2; }
+  .how .media, .how .copy { grid-column: auto; }
+  .how .copy { padding-top: 32px; }
+  .l-hero-copy { padding-top: 48px; }
+}
+
+/* Mobile: designed, not shrunk. 20px margins, stacked images, two-line headline */
+@media (max-width: 640px) {
+  :root { --fs-hero: 40px; --fs-h2: 32px; --fs-product: 24px; }
+  .l-hero-ph { aspect-ratio: 4 / 5; }
+  .l-feel-ph { aspect-ratio: 4 / 5; }
+  .l-hero-copy h1 { white-space: normal; }
+  .l-hero-copy h1 em { display: block; }
+  .l-hero-copy .go-sm, .l-cta .go { width: 100%; }
+  .l-duo { grid-template-columns: 1fr; gap: 40px; }
+  .l-duo .a .ph, .l-duo .b .ph { aspect-ratio: 1 / 1; }
+  .l-range-grid { grid-template-columns: 1fr; gap: 56px; }
+  .l-card .ph { aspect-ratio: 1 / 1; }
+}
+
+/* Monospaced paragraphs read best with a looser line height */
+.l-hero-copy .lead, .l-summary, .l-feel-copy p, .l-range-head p.lead, .how .copy .lead, .l-duo p, .l-card p.d,
+.l-card p.d, .l-duo p, .faq-list p { text-wrap: pretty; }
+.notes blockquote em { font-style: normal; font-weight: inherit; font-variation-settings: normal; font-size: 1em; color: var(--color-brand); }
+.faq-list p, .l-duo p { color: var(--color-text); }
+.l-feel-copy p { text-wrap: pretty; }
+
+/* Story photo: wall extended on the left so the group sits right of centre. */
+
+/* ---------- Our story: panoramic banner ---------- */
+.l-story { position: relative; margin-top: var(--sec); padding-bottom: 0; }
+.l-story-ph { height: auto; width: 100%; overflow: hidden; background: var(--color-wash); aspect-ratio: 16 / 9; }
+.l-story-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 100%; }
+.l-story-over { position: static; }
+.l-story-copy { margin: 0; max-width: none; text-align: left; padding-top: var(--group); }
+.l-story-label { font-size: var(--fs-label); letter-spacing: .02em; color: var(--color-text-soft); }
+.l-story-copy h2 { margin: 14px 0 0; text-wrap: wrap; letter-spacing: -.03em; font-weight: 500; font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -.03em; color: var(--color-text); }
+.l-story-text { margin-top: 16px; font-size: var(--fs-body); line-height: 1.65; color: var(--color-text); max-width: 34ch; text-wrap: pretty; }
+.l-story-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; font-size: var(--fs-cta); font-weight: 500; color: var(--color-brand); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.l-story-link:hover { opacity: .88; }
+@media (min-width: 1025px) {
+  .l-story-ph { aspect-ratio: 3.2 / 1; max-height: 520px; }
+  .l-story-ph img { object-position: 68% 35%; }
+  .l-story-over { position: absolute; inset: 0; display: flex; align-items: center; }
+  .l-story-over .wrap { width: 100%; }
+  .l-story-copy { padding-top: 0; max-width: min(400px, 34vw); margin: 0; text-align: left; }
+  .l-story-label, .l-story-copy h2, .l-story-text, .l-story-link { color: var(--color-background); }
+  .l-story-label { color: rgba(245,242,236,.86); }
+  .l-story-copy h2 { font-size: clamp(30px, 3.2vw, 42px); }
+}
+@media (min-width: 1025px) and (max-width: 1279px) { .l-story-ph img { object-position: 58% 35%; } }
+
+/* Hero: a little more room above the pumps. */
+.l-hero-ph img { object-position: 50% 40.5%; }
