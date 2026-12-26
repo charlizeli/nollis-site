@@ -200,3 +200,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .notes blockquote em, .l-story-copy h2 em { font-style: normal; font-weight: inherit; font-variation-settings: normal; font-size: 1em; color: var(--color-brand); }
 .faq-list p, .l-duo p { color: var(--color-text); }
 .l-feel-copy p { text-wrap: pretty; }
+
+/* Story photo: wall extended on the left so the group sits right of centre. */
+.l-story-ph img { object-position: 52% 50%; }
+@media (max-width: 860px) { .l-story-ph img { object-position: 76% 50%; } }
