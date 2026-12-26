@@ -58,6 +58,8 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .info h1 { font-size: clamp(30px, 2.9vw, 40px); }
 .kind { margin-top: 4px; color: var(--muted); font-size: 14px; }
 .desc { margin-top: 14px; max-width: 44ch; }
+.desc.lead { color: var(--ink); font-size: 17px; }
+.desc.lead + .desc { margin-top: 8px; }
 .price-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 18px; }
 .price { font-family: var(--display); font-size: 26px; font-weight: 500; letter-spacing: -.025em; }
 .size { color: var(--muted); font-size: 14px; }
@@ -93,6 +95,38 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .benefit + .benefit { padding-left: 24px; border-left: 1px solid var(--line); }
 .benefit h3 { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: -.02em; line-height: 1.2; }
 .benefit p { margin-top: 6px; color: var(--muted); font-size: 14.5px; max-width: 34ch; }
+
+/* The experience */
+.experience { margin-top: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.exp-media { aspect-ratio: 4 / 5; overflow: hidden; background: var(--card); }
+.exp-copy h2 { font-size: clamp(28px, 3vw, 44px); letter-spacing: -.045em; line-height: 1.05; }
+.exp-copy > p { margin-top: 16px; max-width: 46ch; }
+.exp-copy > p:first-of-type { margin-top: 20px; }
+.profile { margin-top: 28px; border-top: 1px solid var(--line); max-width: 520px; }
+.profile > div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.profile dt { color: var(--muted); }
+.profile dd { color: var(--ink); }
+.exp-copy .btn { margin-top: 28px; width: auto; padding-left: 36px; padding-right: 36px; }
+
+/* Is it for you */
+.foryou { margin-top: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.foryou h2 { font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -.045em; line-height: 1.06; }
+.concerns { width: 100%; border-collapse: collapse; }
+.concerns thead th { text-align: left; padding: 0 0 12px; font-weight: 400; color: var(--muted); font-size: 13.5px; border-bottom: 1px solid var(--line); }
+.concerns tbody th, .concerns td { text-align: left; vertical-align: top; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.concerns tbody th { width: 38%; padding-right: 20px; font-family: var(--display); font-weight: 500; font-size: 17px; letter-spacing: -.02em; color: var(--ink); }
+
+/* Routine bundle */
+.bundle { margin-top: clamp(32px, 4vw, 52px); padding-top: 26px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr auto; gap: clamp(24px, 4vw, 64px); align-items: end; }
+.bundle-head h3 { font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -.035em; line-height: 1.1; }
+.bundle-head p { margin-top: 6px; color: var(--muted); }
+.bundle-lines > div { display: flex; justify-content: space-between; gap: 24px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.bundle-lines dt { color: var(--muted); }
+.bundle-lines dd { color: var(--ink); }
+.bundle-lines .total dt, .bundle-lines .total dd { color: var(--ink); font-weight: 500; }
+.bundle-buy { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.bundle-buy .save { color: var(--blue); font-weight: 500; }
+.bundle-buy .btn { margin-top: 0; width: auto; padding-left: 28px; padding-right: 28px; }
 
 /* Science (formula) */
 .science { margin-top: clamp(48px, 6vw, 88px); margin-bottom: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
@@ -166,7 +200,12 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
   .benefit + .benefit { border-top: 1px solid var(--line); }
   .band { aspect-ratio: 4 / 3; }
   .main-nav { display: none; }
-  .science { grid-template-columns: 1fr; gap: 28px; }
+  .science, .experience, .foryou { grid-template-columns: 1fr; gap: 28px; }
+  .profile > div { grid-template-columns: 110px 1fr; }
+  .concerns tbody th { width: 42%; }
+  .bundle { grid-template-columns: 1fr; gap: 24px; }
+  .bundle-buy { align-items: stretch; }
+  .bundle-buy .btn { width: 100%; }
   .science.flip .science-media { order: 0; }
   .sci-list li { grid-template-columns: 110px 1fr; }
   .cross-card { grid-template-columns: 88px 1fr; gap: 16px; }
