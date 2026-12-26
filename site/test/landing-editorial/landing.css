@@ -12,7 +12,7 @@
 .l-hero-copy .aside { grid-column: 10 / span 3; padding-top: 8px; }
 .l-hero-copy .aside .lead { margin-top: 0; font-size: 14px; }
 .go-sm { display: inline-block; margin-top: 22px; padding: 13px 26px; background: var(--blue); color: var(--on-blue); font-size: 13.5px; font-weight: 500; letter-spacing: .02em; transition: background .2s; }
-.go-sm:hover { background: #3d4e70; }
+.go-sm:hover { background: #4b5d82; }
 
 /* Philosophy */
 .l-phil { margin-top: clamp(64px, 8vw, 112px); }
@@ -57,7 +57,7 @@
   display: inline-block; margin-top: 30px; padding: 15px 36px; background: var(--blue); color: var(--on-blue);
   font-size: 14px; font-weight: 500; letter-spacing: .02em; transition: background .2s;
 }
-.l-cta .go:hover { background: #3d4e70; }
+.l-cta .go:hover { background: #4b5d82; }
 .l-cta .alt { display: block; margin-top: 16px; font-size: 13px; color: var(--muted); }
 .l-cta .alt a { color: var(--blue); border-bottom: 1px solid var(--blue); padding-bottom: 2px; }
 

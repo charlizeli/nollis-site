@@ -4,12 +4,13 @@
 
 :root {
   --bg: #efeae0;
-  --ink: #23283a;
-  --muted: #5f636f;
-  --line: rgba(35, 40, 58, .16);
-  --blue: #4a5c80;
-  --blue-dark: #3d4e70;
-  --on-blue: #efeae0;
+  --ink: #303D53;      /* headings: deep ink blue */
+  --text: #404958;     /* body: soft blue charcoal */
+  --muted: #626C7C;    /* captions: muted slate */
+  --line: #D5D5D0;       /* misty grey */
+  --blue: #5C6F94;     /* Nollis blue */
+  --blue-dark: #4b5d82;
+  --on-blue: #fbf9f4;
   --card: #e8e1d4;
   --serif: 'Newsreader', 'Times New Roman', serif;
   --sans: 'Hanken Grotesk', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
@@ -18,7 +19,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
@@ -163,3 +164,8 @@ h1 em, h2 em { font-style: italic; color: var(--blue); }
   .sticky-bar { display: flex; }
   .site-footer { padding-bottom: 80px; }
 }
+
+
+/* Tonal blue identity: headings in deep ink, body in soft charcoal */
+h1, h2, h3, h4, blockquote, .price, .l-summary { color: var(--ink); }
+.review p { color: var(--ink); }

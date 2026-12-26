@@ -4,11 +4,12 @@
 
 :root {
   --bg: #efeae0;
-  --ink: #23283a;
-  --muted: #5f636f;
-  --blue: #4a5c80;      /* brand blue, deepened slightly so small text passes contrast */
-  --on-blue: #efeae0;
-  --line: rgba(35, 40, 58, .16);
+  --ink: #303D53;      /* headings: deep ink blue */
+  --text: #404958;     /* body: soft blue charcoal */
+  --muted: #626C7C;    /* captions: muted slate */
+  --blue: #5C6F94;     /* Nollis blue */
+  --on-blue: #fbf9f4;
+  --line: #D5D5D0;       /* misty grey */
   --serif: 'Newsreader', 'Times New Roman', serif;
   --sans: 'Hanken Grotesk', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --pad: clamp(20px, 3vw, 40px);
@@ -18,7 +19,7 @@
 html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
-  color: var(--ink);
+  color: var(--text);
   font-family: var(--sans);
   font-size: 14px;
   line-height: 1.65;
@@ -73,7 +74,7 @@ section { padding: 0; }
   background: var(--blue); color: var(--on-blue); font: inherit; font-size: 13px; letter-spacing: .02em;
   border: 0; cursor: pointer; transition: background .2s;
 }
-.btn-add:hover { background: #3d4e70; }
+.btn-add:hover { background: #4b5d82; }
 .points { max-width: 320px; margin-top: 20px; border-top: 1px solid var(--line); }
 .points li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
 .buybox + .link { margin-top: 22px; }
@@ -171,7 +172,7 @@ details.full p { margin-top: 18px; font-size: 12.5px; color: var(--muted); line-
   background: var(--blue); color: var(--on-blue); font-size: 13px; letter-spacing: .02em;
   transition: background .2s;
 }
-.buy .add:hover { background: #3d4e70; }
+.buy .add:hover { background: #4b5d82; }
 .buy .media { grid-column: 7 / span 5; }
 .buy .media .ph { aspect-ratio: 1 / 1; }
 
@@ -200,3 +201,8 @@ details.full p { margin-top: 18px; font-size: 12.5px; color: var(--muted); line-
   .faq-list p { padding-right: 0; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
+
+
+/* Tonal blue identity: headings in deep ink, body in soft charcoal */
+h1, h2, h3, h4, blockquote, .price, .l-summary { color: var(--ink); }
+.review p { color: var(--ink); }
