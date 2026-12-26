@@ -1,0 +1,33 @@
+/* Our Story page (test only). Builds on ../scalp-balance-editorial/editorial.css */
+.s-hero-ph { height: clamp(340px, 62vh, 680px); background: var(--card, #e8e1d4); }
+.s-hero-ph img { object-position: 50% 72%; }
+.s-head { max-width: 620px; margin: clamp(48px, 6vw, 88px) auto 0; text-align: center; }
+.s-head .label { justify-content: center; }
+.s-head h1 { margin-top: 16px; font-size: clamp(38px, 4.4vw, 62px); letter-spacing: -.045em; line-height: 1.03; text-wrap: balance; }
+.s-body { max-width: 540px; margin: clamp(32px, 4vw, 52px) auto 0; text-align: center; }
+.s-body p { margin-top: 16px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; text-wrap: balance; }
+.s-body p.lead-in { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 1.8vw, 24px); letter-spacing: -.03em; line-height: 1.25; color: var(--ink); }
+
+/* What we believe: a typographic moment, no photography */
+.s-belief { margin-top: clamp(72px, 9vw, 128px); padding: clamp(56px, 7vw, 104px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+.s-belief .label { justify-content: center; }
+.s-belief h2 { margin: 18px auto 0; max-width: 17em; font-size: clamp(28px, 3.4vw, 50px); letter-spacing: -.045em; line-height: 1.1; text-wrap: balance; }
+.s-belief h2 span { display: block; }
+.s-belief .mark { display: block; margin-top: clamp(32px, 4vw, 52px); font-family: 'Outfit', var(--sans); font-weight: 600; font-size: 22px; letter-spacing: .02em; color: var(--blue); }
+
+/* The two treatments */
+.s-pair { margin-top: clamp(72px, 9vw, 128px); }
+.s-pair h2 { text-align: center; font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -.045em; line-height: 1.06; }
+.s-pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 760px; margin: clamp(28px, 3.5vw, 44px) auto 0; }
+.s-card .ph { display: block; aspect-ratio: 1 / 1; background: var(--card, #e8e1d4); }
+.s-card h3 { margin-top: 14px; font-family: var(--display); font-weight: 500; font-size: 20px; letter-spacing: -.03em; line-height: 1.1; }
+.s-card p { margin-top: 6px; color: var(--muted); }
+.s-card .link { display: inline-block; margin-top: 12px; }
+
+.s-cta { text-align: center; margin-top: clamp(48px, 6vw, 80px); }
+.s-cta .go { display: inline-block; padding: 15px 36px; background: var(--blue); color: var(--on-blue); font-size: 15px; font-weight: 500; letter-spacing: .01em; transition: background .2s; }
+.s-cta .go:hover { background: #4b5d82; }
+
+@media (max-width: 860px) {
+  .s-pair-grid { grid-template-columns: 1fr; gap: 40px; }
+}
