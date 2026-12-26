@@ -1,6 +1,6 @@
 /* Product page (PDP) direction: clean, functional, structured.
    Shares tokens with the editorial page but is deliberately plainer. Test only. */
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Hanken+Grotesk:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Hanken+Grotesk:wght@400;500;600&family=Outfit:wght@600&display=swap');
 
 :root {
   --bg: #efeae0;
@@ -35,7 +35,8 @@ section[id] { scroll-margin-top: 80px; }
 .main-nav a { padding: 4px 0; border-bottom: 1px solid transparent; }
 .main-nav a:hover { opacity: .6; }
 .main-nav a[aria-current] { border-bottom-color: var(--ink); }
-.logo { font-family: var(--serif); font-size: 25px; font-weight: 400; letter-spacing: -.03em; line-height: 1; }
+.logo { font-family: 'Outfit', var(--sans); font-size: 26px; font-weight: 600; letter-spacing: .02em; line-height: 1; color: var(--blue); text-transform: lowercase; }
+h1 em, h2 em { font-style: italic; color: var(--blue); }
 .bag { font-size: 13px; }
 .bag:hover { opacity: .55; }
 
@@ -84,7 +85,9 @@ section[id] { scroll-margin-top: 80px; }
 .todo { display: inline-block; padding: 2px 8px; margin-right: 6px; background: var(--card); font-size: 12px; color: var(--ink); }
 
 /* Benefits */
-.benefits { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
+.benefits { margin-top: clamp(40px, 5vw, 64px); background: var(--blue); color: var(--on-blue); }
+.benefits .benefit p { color: rgba(239,234,224,.82); }
+.benefits .benefit + .benefit { border-left-color: rgba(239,234,224,.25); }
 .benefits .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
 .benefit { padding: 22px 24px 22px 0; }
 .benefit + .benefit { padding-left: 24px; border-left: 1px solid var(--line); }
