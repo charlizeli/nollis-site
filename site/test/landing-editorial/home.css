@@ -143,10 +143,6 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .notes cite { color: var(--color-text-soft); font-size: var(--fs-body); }
 
 /* 7. Story: larger, easier body copy */
-.l-story { margin-top: var(--sec); padding-bottom: 0; }
-.l-story-copy { margin-top: clamp(56px, 7vw, 96px); }
-.l-story-copy h2 { margin-top: 0; font-size: var(--fs-h2); line-height: 1.15; }
-.l-story-copy p { margin-top: 12px; font-size: var(--fs-body); color: var(--color-text); }
 
 /* 8. Questions */
 .faq { margin-top: var(--sec); }
@@ -173,7 +169,6 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
   .l-feel-fig { margin-top: var(--group); }
   .l-feel-ph { aspect-ratio: 4 / 3; }
   .l-hero-ph { height: auto; width: 100%; aspect-ratio: 3 / 2; }
-  .l-story-ph { height: auto; width: 100%; aspect-ratio: 5 / 3; }
   .how .media, .how .copy { grid-column: auto; }
   .how .copy { padding-top: 32px; }
   .l-hero-copy { padding-top: 48px; }
@@ -195,13 +190,32 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 
 /* Monospaced paragraphs read best with a looser line height */
 .l-hero-copy .lead, .l-summary, .l-feel-copy p, .l-range-head p.lead, .how .copy .lead, .l-duo p, .l-card p.d,
-.l-story-copy p, .steps p, .faq-list p, .l-cta .sub { line-height: 1.65; }
-.l-card p.d, .l-duo p, .l-story-copy p, .faq-list p { text-wrap: pretty; }
-.notes blockquote em, .l-story-copy h2 em { font-style: normal; font-weight: inherit; font-variation-settings: normal; font-size: 1em; color: var(--color-brand); }
+.l-card p.d, .l-duo p, .faq-list p { text-wrap: pretty; }
+.notes blockquote em { font-style: normal; font-weight: inherit; font-variation-settings: normal; font-size: 1em; color: var(--color-brand); }
 .faq-list p, .l-duo p { color: var(--color-text); }
 .l-feel-copy p { text-wrap: pretty; }
 
 /* Story photo: wall extended on the left so the group sits right of centre. */
-@media (min-width: 861px) { .l-story-ph { height: clamp(400px, 44vw, 680px); } }
-.l-story-ph img { object-position: 80% 100%; }
-@media (max-width: 860px) { .l-story-ph img { object-position: 78% 100%; } }
+
+/* ---------- Our story: panoramic banner ---------- */
+.l-story { position: relative; margin-top: var(--sec); padding-bottom: 0; }
+.l-story-ph { height: auto; width: 100%; overflow: hidden; background: var(--color-wash); aspect-ratio: 16 / 9; }
+.l-story-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 100%; }
+.l-story-over { position: static; }
+.l-story-copy { margin: 0; max-width: none; text-align: left; padding-top: var(--group); }
+.l-story-label { font-size: var(--fs-label); letter-spacing: .02em; color: var(--color-text-soft); }
+.l-story-copy h2 { margin: 14px 0 0; text-wrap: wrap; letter-spacing: -.03em; font-weight: 500; font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -.03em; color: var(--color-text); }
+.l-story-text { margin-top: 16px; font-size: var(--fs-body); line-height: 1.65; color: var(--color-text); max-width: 34ch; text-wrap: pretty; }
+.l-story-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; font-size: var(--fs-cta); font-weight: 500; color: var(--color-brand); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.l-story-link:hover { opacity: .88; }
+@media (min-width: 1025px) {
+  .l-story-ph { aspect-ratio: 3.2 / 1; max-height: 520px; }
+  .l-story-ph img { object-position: 68% 35%; }
+  .l-story-over { position: absolute; inset: 0; display: flex; align-items: center; }
+  .l-story-over .wrap { width: 100%; }
+  .l-story-copy { padding-top: 0; max-width: min(400px, 34vw); margin: 0; text-align: left; }
+  .l-story-label, .l-story-copy h2, .l-story-text, .l-story-link { color: var(--color-background); }
+  .l-story-label { color: rgba(245,242,236,.86); }
+  .l-story-copy h2 { font-size: clamp(30px, 3.2vw, 42px); }
+}
+@media (min-width: 1025px) and (max-width: 1279px) { .l-story-ph img { object-position: 58% 35%; } }
