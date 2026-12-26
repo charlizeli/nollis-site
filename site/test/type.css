@@ -1,0 +1,141 @@
+/* Nollis typography system v2 (test pages only).
+   Loaded LAST on the editorial/landing/story/PDP test pages so it overrides the per-page sizes.
+   One place to tune: the tokens below. Delete the <link> to type.css to go back to the previous look.
+
+   Pairing: DM Sans (practical, ~80% of the page) + Instrument Serif (emotion and story, ~20%).
+   Both are Google Fonts. The briefed first choice (Neue Haas Grotesk + Canela) and second choice
+   (Suisse Int'l + Editorial New) are paid fonts: set --sans / --serif below once licensed. */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  /* Colour: cleaner ivory, one deep slate for all text, brand blue unchanged (#596986) */
+  --bg: #F7F6F2;
+  --ink: #354158;
+  --text: #354158;
+  --muted: #566074;      /* captions and secondary copy: desaturated blue-grey, 6:1 on the ivory */
+  --line: #DEDFDC;
+  --card: #ECEAE4;
+
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+
+  /* Scale (desktop, mobile at 700px and below) */
+  --fs-hero: clamp(40px, 5vw, 64px);
+  --fs-h2: clamp(32px, 3.4vw, 44px);
+  --fs-statement: 36px;
+  --fs-product: 26px;
+  --fs-quote: 32px;
+  --fs-intro: 20px;
+  --fs-body: 17px;
+  --fs-nav: 15px;
+  --fs-cta: 16px;
+  --fs-label: 13px;
+  --heading-track: -.035em;
+}
+@media (max-width: 700px) {
+  :root {
+    --fs-statement: 28px;
+    --fs-product: 22px;
+    --fs-quote: 24px;
+    --fs-intro: 18px;
+    --fs-body: 16px;
+    --fs-nav: 14px;
+    --fs-label: 12px;
+  }
+}
+
+/* Base */
+body { font-size: var(--fs-body); line-height: 1.55; color: var(--text); }
+.label { font-size: var(--fs-label); }
+.main-nav, .bag { font-size: var(--fs-nav); }
+
+/* Headings: regular weight, larger and clearer steps between levels */
+h1, h2, h3 { font-weight: 400; letter-spacing: var(--heading-track); line-height: 1.07; }
+h1 { font-size: var(--fs-hero); }
+h2 { font-size: var(--fs-h2); }
+
+/* Italic serif emphasis: used only where the copy is emotional or telling a story */
+h1 em, h2 em {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-optical-sizing: auto; font-variation-settings: normal;
+  font-size: 1.12em; letter-spacing: -.01em; line-height: 1; color: var(--blue);
+}
+
+/* Intro copy */
+.lead { font-size: var(--fs-intro); line-height: 1.45; max-width: 30ch; }
+.l-hero-copy .aside .lead { font-size: var(--fs-intro); }
+.l-hero-copy .aside .lead.sub { font-size: var(--fs-body); }
+.l-summary { font-size: var(--fs-intro); line-height: 1.45; letter-spacing: 0; max-width: 30em; }
+.l-feel-copy p { font-size: var(--fs-intro); line-height: 1.5; }
+.l-cta .sub { font-size: var(--fs-intro); }
+.s-body p.lead-in { font-size: clamp(20px, 1.9vw, 24px); font-weight: 400; letter-spacing: -.02em; }
+.desc.lead { font-size: var(--fs-intro); line-height: 1.45; }
+
+/* Body copy */
+.l-story-copy p, .s-body p { font-size: var(--fs-body); line-height: 1.6; }
+.l-duo p, .l-card p.d, .s-card p, .lf-news p { font-size: var(--fs-body); }
+.fig { font-size: 13px; }
+
+/* Home: hero, statement, sections */
+.l-hero-copy h1 { font-size: var(--fs-hero); line-height: 1.04; letter-spacing: var(--heading-track); }
+.l-statement { font-weight: 400; font-size: var(--fs-statement); line-height: 1.12; letter-spacing: var(--heading-track); max-width: 17em; }
+.l-range-head .t h2, .l-cta h2, .l-story-copy h2, .faq .head h2 { font-size: var(--fs-h2); line-height: 1.07; letter-spacing: var(--heading-track); }
+.l-story-copy h2 { margin-bottom: 22px; }
+.l-cta h2 { max-width: 13em; }
+.notes h2 { font-size: var(--fs-statement); }
+.faq .head h2 { font-size: var(--fs-h2); }
+
+/* "You know that feeling?" is the one entirely-serif headline */
+.l-feel-copy h2 {
+  font-family: var(--serif); font-weight: 400; font-style: normal;
+  font-size: calc(var(--fs-h2) * 1.18); line-height: 1.04; letter-spacing: -.012em; text-wrap: balance;
+}
+.l-feel-copy h2 em { font-size: 1em; color: inherit; letter-spacing: inherit; }
+.l-feel-copy p.end { font-weight: 500; letter-spacing: -.01em; }
+
+/* Customer testimonial: entirely serif */
+.notes blockquote, .review p {
+  font-family: var(--serif); font-weight: 400; letter-spacing: -.005em; color: var(--ink);
+}
+.notes blockquote { font-size: calc(var(--fs-quote) * 1.1); line-height: 1.2; max-width: 24em; }
+.notes blockquote em { font-style: italic; font-weight: 400; font-variation-settings: normal; }
+.review p { font-size: 22px; line-height: 1.3; }
+.notes cite, .review cite { font-size: 15px; }
+
+/* Product names: sans */
+.l-duo h3, .l-card h3, .s-card h3 { font-weight: 400; font-size: var(--fs-product); line-height: 1.1; letter-spacing: var(--heading-track); }
+.l-card .price, .price { font-weight: 400; }
+.l-card p.tag { font-family: var(--sans); font-style: normal; font-weight: 400; font-variation-settings: normal; font-size: 17px; line-height: 1.35; color: var(--blue); }
+.l-card .kind { font-size: var(--fs-label); }
+.lf-news h3 { font-weight: 400; font-size: 24px; }
+
+/* Story page */
+.s-head h1 { font-size: var(--fs-hero); line-height: 1.04; letter-spacing: var(--heading-track); }
+.s-belief h2 { font-weight: 400; letter-spacing: var(--heading-track); line-height: 1.1; }
+.s-pair h2 { font-size: var(--fs-h2); letter-spacing: var(--heading-track); }
+
+/* PDP */
+.info h1 { font-size: var(--fs-h2); }
+.kind { font-size: 15px; }
+.usage { font-size: 14.5px; }
+.size { font-size: 15px; }
+.price { font-size: 26px; }
+.exp-copy h2, .science h2, .routine-copy h2 { font-size: calc(var(--fs-statement) + 4px); line-height: 1.08; letter-spacing: var(--heading-track); }
+.sec-head h2 { font-size: var(--fs-statement); }
+.exp-copy > p, .science p { max-width: 46ch; }
+.profile dt { color: var(--muted); }
+.sci-list b, .ingredients b { font-weight: 500; font-size: 20px; letter-spacing: -.015em; }
+.routine-copy .r-name { font-weight: 500; font-size: 22px; }
+.acc summary, .faq summary, .faq-list summary { font-size: 16.5px; font-weight: 500; }
+.acc .body, .faq p, .faq-list p { font-size: 16px; color: var(--muted); line-height: 1.55; }
+.sticky-bar .name { font-weight: 500; font-size: 17px; }
+
+/* Links and CTAs */
+.link, .r-link, .sci-more, .faq-more, details.full summary { font-size: 16px; }
+.btn, .btn-add, .buy .add, .go-sm, .l-cta .go, .s-cta .go { font-size: var(--fs-cta); font-weight: 500; letter-spacing: .005em; }
+.sticky-bar .btn { font-size: var(--fs-cta); }
+
+/* Footer */
+.lf-cols a { font-size: 15.5px; }
+.lf-cols h4 { font-size: 14px; }
+.lf-bottom, .footer-inner { font-size: 14px; }
+.footer-nav { font-size: 14px; }
