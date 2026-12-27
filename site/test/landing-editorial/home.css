@@ -267,3 +267,8 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 h2.l-statement, .l-feel-copy h2, .l-range-head h2, .how .copy h2, .l-story .l-story-copy h2, .faq .head h2, .l-cta h2 {
   font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.03em;
 }
+
+/* "Discover ... →" links: the underline runs unbroken under the text and the arrow (no gap between them). */
+.go-card { gap: 0; }
+.go-card::after { content: '\00a0\2192'; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: none; }
+.go-card:hover::after { transform: none; }
