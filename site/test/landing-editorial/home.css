@@ -229,3 +229,16 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 
 /* Hero: wide shower photo (mobile and tablet get a tighter crop through <picture>). */
 .l-hero-ph img { object-position: 50% 50%; }
+
+/* Hero: taller, with the headline set on the left of the photo (tablet and mobile stack it underneath). */
+.l-hero { position: relative; }
+@media (min-width: 861px) {
+  .l-hero-ph { height: clamp(540px, 88vh, 920px); }
+  .l-hero-ph img { object-position: 20% 50%; }
+  .l-hero-copy { position: absolute; inset: 0; left: 0; right: 0; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; }
+  .l-hero-copy h1 { white-space: normal; }
+  .l-hero-copy h1 em { display: block; }
+  .l-hero-copy .lead { max-width: 36em; margin: 24px 0 0; text-wrap: pretty; }
+}
+@media (min-width: 861px) and (max-width: 1100px) { .l-hero-copy .lead { max-width: 23em; } }
+@media (min-width: 1280px) { .l-hero-ph img { object-position: 50% 50%; } }
