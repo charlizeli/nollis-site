@@ -96,7 +96,9 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-statement { max-width: 17em; margin: 0 auto; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
 .l-duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); max-width: 1080px; margin: var(--group) auto 0; align-items: start; }
 .l-duo .a, .l-duo .b { grid-column: auto; margin-top: 0; }
-.l-duo .a .ph, .l-duo .b .ph { aspect-ratio: 4 / 5; }
+.l-duo .a .ph, .l-duo .b .ph { aspect-ratio: 5 / 4; }
+.l-duo .a .ph img { object-position: 50% 38%; }
+.l-duo .b .ph img { object-position: 50% 45%; }
 .l-duo h3 { margin-top: 20px; font-size: var(--fs-caption-title); line-height: 1.2; }
 .l-duo p { margin-top: 8px; max-width: 34em; font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-soft); }
 .l-summary { max-width: 26em; margin: var(--group) auto 0; font-size: var(--fs-intro); line-height: 1.5; color: var(--color-text); text-wrap: balance; }
@@ -184,7 +186,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
   .l-hero-copy h1 em { display: block; }
   .l-hero-copy .go-sm, .l-cta .go { width: 100%; }
   .l-duo { grid-template-columns: 1fr; gap: 40px; }
-  .l-duo .a .ph, .l-duo .b .ph { aspect-ratio: 1 / 1; }
+  .l-duo .a .ph, .l-duo .b .ph { aspect-ratio: 4 / 3; }
   .l-range-grid { grid-template-columns: 1fr; gap: 56px; }
   .l-card .ph { aspect-ratio: 1 / 1; }
 }
