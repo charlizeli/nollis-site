@@ -275,3 +275,6 @@ h2.l-statement, .l-feel-copy h2, .l-range-head h2, .how .copy h2, .l-story .l-st
 
 /* "Discover our story" matches the other Discover links: same arrow, underline and hover. */
 .l-story-link:hover { opacity: .75; }
+
+/* Hero supporting line: 18px. */
+.l-hero-copy .lead { font-size: 18px; }
