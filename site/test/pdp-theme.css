@@ -100,3 +100,13 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 .bag { justify-self: end; }
 @media (min-width: 861px) { .main-nav { display: flex; } }
 @media (max-width: 860px) { .header-inner { grid-template-columns: 1fr auto; } }
+
+/* Text links ("View full ingredient list", "Shop ... separately"): same style as the Discover links on the homepage,
+   one unbroken underline under the text and the arrow. */
+.r-link, .sci-more {
+  display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 10px; padding: 0; border-bottom: 0;
+  font-size: var(--fs-cta); font-weight: 500; color: var(--color-brand);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+}
+.r-link::after, .sci-more::after { content: '\00a0\2192'; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.r-link:hover, .sci-more:hover { opacity: .75; }
