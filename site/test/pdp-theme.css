@@ -117,3 +117,6 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
   .faq .sec-head { margin-bottom: 0; }
   .faq .list { max-width: none; }
 }
+
+/* Questions: more space above and below the section. */
+.faq { padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(72px, 8vw, 120px); }
