@@ -259,3 +259,6 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 
 /* "That's the feeling we're after." uses the same font as the paragraph above it. */
 .l-feel-copy p.end { font-family: var(--font-body); font-weight: 400; }
+
+/* One H3 style across the page: photo captions, product names and the footer sign-up heading. */
+.l-duo h3, .l-card h3, .lf-news h3 { font-family: var(--font-display); font-size: var(--fs-product); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: var(--color-text); }
