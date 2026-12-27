@@ -227,7 +227,5 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-hero-ph img { object-position: 50% 40.5%; }
 @media (max-width: 640px) { .l-hero-ph img { object-position: 50% 39%; } }
 
-/* Hero: wide, zoomed-in shower photo (cropped to the bottles, shelf and handheld). */
-.l-hero-ph img { object-position: 50% 38%; }
-@media (max-width: 860px) { .l-hero-ph img { object-position: 25% 50%; } }
-@media (max-width: 640px) { .l-hero-ph img { object-position: 28% 50%; } }
+/* Hero: wide shower photo (mobile and tablet get a tighter crop through <picture>). */
+.l-hero-ph img { object-position: 50% 50%; }
