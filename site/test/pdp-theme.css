@@ -123,3 +123,6 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 
 /* Reviews: 80px above and below the section. */
 .reviews { padding-top: 80px; padding-bottom: 80px; }
+
+/* Reviews and Questions: 96px above and below each section. */
+.reviews, .faq { padding-top: 96px; padding-bottom: 96px; }
