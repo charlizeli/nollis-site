@@ -262,3 +262,8 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 
 /* One H3 style across the page: photo captions, product names and the footer sign-up heading. */
 .l-duo h3, .l-card h3, .lf-news h3 { font-family: var(--font-display); font-size: var(--fs-product); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: var(--color-text); }
+
+/* One H2 style across the page: same size, weight, line height and tracking in every section. */
+h2.l-statement, .l-feel-copy h2, .l-range-head h2, .how .copy h2, .l-story .l-story-copy h2, .faq .head h2, .l-cta h2 {
+  font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.03em;
+}
