@@ -233,7 +233,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 /* Hero: taller, with the headline set on the left of the photo (tablet and mobile stack it underneath). */
 .l-hero { position: relative; }
 @media (min-width: 861px) {
-  .l-hero-ph { height: clamp(540px, 88vh, 920px); }
+  .l-hero-ph { height: clamp(594px, 96.8vh, 1012px); }
   .l-hero-ph img { object-position: 20% 50%; }
   .l-hero-copy { position: absolute; inset: 0; left: 0; right: 0; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; }
   .l-hero-copy h1 { white-space: normal; }
