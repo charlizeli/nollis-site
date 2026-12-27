@@ -272,3 +272,6 @@ h2.l-statement, .l-feel-copy h2, .l-range-head h2, .how .copy h2, .l-story .l-st
 .go-card { gap: 0; }
 .go-card::after { content: '\00a0\2192'; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: none; }
 .go-card:hover::after { transform: none; }
+
+/* "Discover our story" matches the other Discover links: same arrow, underline and hover. */
+.l-story-link:hover { opacity: .75; }
