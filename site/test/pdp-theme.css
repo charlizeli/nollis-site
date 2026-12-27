@@ -110,3 +110,10 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 }
 .r-link::after, .sci-more::after { content: '\00a0\2192'; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .r-link:hover, .sci-more:hover { opacity: .75; }
+
+/* Questions: heading on the left, the questions on the right (stacked on tablet and phone). */
+@media (min-width: 861px) {
+  .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .faq .sec-head { margin-bottom: 0; }
+  .faq .list { max-width: none; }
+}
