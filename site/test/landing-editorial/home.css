@@ -253,3 +253,6 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 /* Customer quote: 36px (28px on mobile so it doesn't wrap into a tall column). */
 .notes blockquote { font-size: 36px; }
 @media (max-width: 640px) { .notes blockquote { font-size: 28px; } }
+
+/* Closing line of the philosophy section: set as a larger display line instead of small body text. */
+.l-summary { max-width: 24em; font-family: var(--font-display); font-weight: 500; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.3; letter-spacing: -.02em; }
