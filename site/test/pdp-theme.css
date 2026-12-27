@@ -126,3 +126,6 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 
 /* Reviews and Questions: 96px above and below each section. */
 .reviews, .faq { padding-top: 96px; padding-bottom: 96px; }
+
+/* The experience paragraphs ("It starts with a silky charcoal cream…"): 520px wide. */
+.exp-copy > p { max-width: 520px; }
