@@ -20,7 +20,7 @@
   /* Typography */
   --font-display: 'Space Grotesk', 'DM Sans', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --fs-hero: clamp(44px, 5.8vw, 64px);
+  --fs-hero: clamp(44px, 6.2vw, 68px);
   --fs-h2: clamp(30px, 3vw, 40px);
   --fs-product: clamp(23px, 2vw, 26px);
   --fs-caption-title: clamp(21px, 1.7vw, 24px);
