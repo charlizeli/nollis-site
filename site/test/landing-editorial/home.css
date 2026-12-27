@@ -249,3 +249,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-card p.d { flex: none; max-width: none; margin-top: 8px; }
 .l-card .go-card { margin-top: 4px; }
 
+
+/* Customer quote: 36px (28px on mobile so it doesn't wrap into a tall column). */
+.notes blockquote { font-size: 36px; }
+@media (max-width: 640px) { .notes blockquote { font-size: 28px; } }
