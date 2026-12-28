@@ -89,7 +89,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-hero-copy { display: block; margin-top: 0; padding-top: clamp(48px, 5.6vw, 80px); text-align: center; }
 .l-hero-copy h1 { grid-column: auto; font-size: var(--fs-hero); line-height: 1.08; letter-spacing: -.03em; white-space: nowrap; }
 .l-hero-copy .lead { max-width: 540px; margin: 24px auto 0; font-size: var(--fs-intro); line-height: 1.5; color: var(--color-text); text-wrap: balance; }
-.l-hero-copy .go-sm { margin-top: 28px; }
+.l-hero-copy .go-sm { margin-top: 28px; height: 48px; }
 
 /* 2. Scalp and lengths: centred heading, two identical images on one top edge, aligned captions */
 .l-phil { margin-top: var(--sec); }
