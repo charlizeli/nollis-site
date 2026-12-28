@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="pdp.css?v=20261226">
 <link rel="stylesheet" href="../type.css?v=20261226">
-<link rel="stylesheet" href="../pdp-theme.css?v=20270133">
+<link rel="stylesheet" href="../pdp-theme.css?v=20270139">
 </head>
 <body>
 
@@ -117,18 +117,17 @@
   </section>
 
   <!-- Science: the formula, product-specific. Wording follows the ingredient notes already on the page; confirm against the final formulation. -->
-  <section class="science flip wrap" id="science" aria-label="The formula">
+  <section class="science ing-row wrap" id="science" aria-label="The formula">
     <div class="science-copy">
       <h2>Nature and science.<br>In balance.</h2>
       <ul class="sci-list">
-        <li><b>Charcoal</b><span>Helps absorb excess oil and build-up at the roots.</span></li>
-        <li><b>Allantoin</b><span>Helps soothe a dry, uncomfortable scalp.</span></li>
-        <li><b>Panthenol</b><span>Helps retain moisture and condition hair.</span></li>
-        <li><b>Menthol</b><span>Delivers the signature cooling sensation.</span></li>
+        <li><img src="../../assets/landing/ingredient-charcoal.webp?v=4" alt="A chunk of black charcoal on a soft beige background" loading="lazy"><b>Charcoal</b><span>Helps absorb excess oil and build-up at the roots.</span></li>
+        <li><img src="../../assets/landing/ingredient-powder.webp" alt="A swipe of fine white powder on a soft beige background" loading="lazy"><b>Allantoin</b><span>Helps soothe a dry, uncomfortable scalp.</span></li>
+        <li><img src="../../assets/landing/ingredient-gel.webp" alt="A clear drop of gel with tiny bubbles on a soft beige background" loading="lazy"><b>Panthenol</b><span>Helps retain moisture and condition hair.</span></li>
+        <li><img src="../../assets/landing/ingredient-leaf.webp?v=3" alt="A serrated green leaf on a soft beige background" loading="lazy"><b>Menthol</b><span>Delivers the signature cooling sensation.</span></li>
       </ul>
       <a class="sci-more" href="#full-list">View full ingredient list</a>
     </div>
-    <figure class="science-media"><img src="../../assets/landing/ingredient-leaf.webp?v=2" alt="A single green leaf against a soft cream wall" loading="lazy"></figure>
   </section>
 
   <!-- Placeholder lifestyle photo (from the conditioner page). Swap for a dedicated scalp-care image when available. -->
@@ -244,6 +243,39 @@
   })();
 </script>
 <script>
+  // Ingredient photo carousel: endless loop. Swipe or scroll, arrows, dots, arrow keys.
+  document.querySelectorAll('.sm-carousel').forEach(function (c) {
+    var track = c.querySelector('.sm-track'), slides = c.querySelectorAll('.sm-slide');
+    var dots = c.querySelectorAll('.sm-dots button'), prev = c.querySelector('.sm-prev'), next = c.querySelector('.sm-next');
+    var n = slides.length, settle;
+    // Loop: a copy of the last slide goes before the first, a copy of the first after the last.
+    // Reaching a copy quietly jumps to the real slide, so the carousel never ends.
+    function copy(s) { var k = s.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.removeAttribute('aria-label'); return k; }
+    track.insertBefore(copy(slides[n - 1]), slides[0]);
+    track.appendChild(copy(slides[0]));
+    function W() { return track.clientWidth; }
+    function raw() { return Math.round(track.scrollLeft / W()); }           // 0 and n+1 are the copies
+    function idx() { return ((raw() - 1) % n + n) % n; }                    // real slide, 0 to n-1
+    function jump(r) { track.scrollTo({ left: r * W(), behavior: 'instant' }); }
+    function go(r) { track.scrollTo({ left: r * W(), behavior: 'smooth' }); } // r is the raw position
+    function sync() { var i = idx(); dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
+    prev.addEventListener('click', function () { go(raw() - 1); });
+    next.addEventListener('click', function () { go(raw() + 1); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k + 1); }); });
+    track.addEventListener('scroll', function () {
+      sync();
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        if (raw() === 0) jump(n); else if (raw() === n + 1) jump(1);
+      }, 120);
+    }, { passive: true });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(raw() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(raw() - 1); }
+    });
+    window.addEventListener('resize', function () { jump(idx() + 1); });
+    jump(1); sync();
+  });
   document.querySelectorAll('.sci-more').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var d = document.getElementById('full-list');

@@ -137,3 +137,30 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 .product { padding-bottom: 0; }
 .experience, .science, .routine, .reviews, .faq { margin-top: 0; margin-bottom: 0; padding-top: 96px; padding-bottom: 96px; }
 .site-footer { margin-top: 0; }
+
+/* Ingredient photo carousel (Scalp Balance): scroll-snap track, arrows and dots. */
+.sm-carousel { position: relative; background: #E1CFC3; }
+.sm-track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.sm-track::-webkit-scrollbar { display: none; }
+.sm-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; }
+.sm-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sm-arrow { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: rgba(245, 242, 236, .5); color: var(--color-text); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: opacity .15s; }
+.sm-arrow::before { content: ''; width: 9px; height: 9px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; }
+.sm-prev { left: 12px; } .sm-prev::before { transform: translateX(2px) rotate(-135deg); }
+.sm-next { right: 12px; } .sm-next::before { transform: translateX(-2px) rotate(45deg); }
+.sm-arrow:hover { background: var(--color-background); }
+.sm-dots { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; }
+.sm-dots button { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.sm-dots button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--color-text); background: transparent; }
+.sm-dots button[aria-current="true"]::before { background: var(--color-text); }
+.sm-arrow:focus-visible, .sm-dots button:focus-visible, .sm-track:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/* Ingredients (Scalp Balance): the four ingredients in one row, each with a small photo. */
+.science.ing-row { display: block; }
+.ing-row .sci-list { max-width: none; margin-top: 40px; border-top: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.ing-row .sci-list li { display: block; padding: 0; border-bottom: 0; }
+.ing-row .sci-list img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: #E1CFC3; }
+.ing-row .sci-list b { display: block; margin-top: 16px; }
+.ing-row .sci-list span { display: block; margin-top: 6px; }
+@media (max-width: 860px) { .ing-row .sci-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } }
+.ing-row .sci-more { margin-top: 28px; }
