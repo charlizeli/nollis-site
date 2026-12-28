@@ -124,7 +124,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-card .ph img { object-position: 50% 50%; }
 /* Closing photo: keep both bottles in the wide, shallow band */
 .l-cta-ph { height: clamp(297px, 51.5vh, 574px); } /* 10% shorter than the previous 330 / 57.2vh / 638 */
-.l-cta-ph img { object-position: 50% 75%; }
+.l-cta-ph img { object-position: 50% 65%; }
 .l-card .meta { display: flex; flex-direction: column; align-items: stretch; flex: 1; padding-top: 24px; }
 .l-card .num { font-size: var(--fs-label); letter-spacing: .01em; color: var(--color-text-soft); }
 .l-card .title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 12px; }
@@ -192,7 +192,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
   .l-duo .a .ph, .l-duo .b .ph { aspect-ratio: 4 / 3; }
   .l-range-grid { grid-template-columns: 1fr; gap: 56px; }
   .l-card .ph { aspect-ratio: 1 / 1; }
-  .l-cta-ph img { object-position: 80% 50%; }
+  .l-cta-ph img { object-position: 88% 50%; }
 }
 
 /* Monospaced paragraphs read best with a looser line height */
