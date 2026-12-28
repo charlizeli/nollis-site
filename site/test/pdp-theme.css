@@ -137,3 +137,6 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 .product { padding-bottom: 0; }
 .experience, .science, .routine, .reviews, .faq { margin-top: 0; margin-bottom: 0; padding-top: 96px; padding-bottom: 96px; }
 .site-footer { margin-top: 0; }
+
+/* Selected gallery thumbnail: brand blue border. */
+.thumb[aria-current="true"] { border-color: var(--color-brand); }
