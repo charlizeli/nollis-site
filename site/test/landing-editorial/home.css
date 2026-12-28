@@ -221,8 +221,12 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
   .l-story-over { position: absolute; inset: 0; display: flex; align-items: center; }
   .l-story-over .wrap { width: 100%; }
   .l-story-copy { padding-top: 0; max-width: min(400px, 34vw); margin: 0; text-align: left; }
-  .l-story-label, .l-story-copy h2, .l-story-text, .l-story-link { color: var(--color-background); }
-  .l-story-label { color: rgba(245,242,236,.86); }
+  /* Light, mid-tone wall: soften the left side and use graphite text so the copy stays readable */
+  .l-story-ph { position: relative; }
+  .l-story-ph::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(245,242,236,.55) 0%, rgba(245,242,236,.5) 28%, rgba(245,242,236,0) 56%); }
+  .l-story-label, .l-story-copy h2, .l-story-text, .l-story-link { color: var(--color-text); }
+  .l-story-label { color: var(--color-text-soft, #6f6a63); }
   .l-story-copy h2 { font-size: clamp(30px, 3.2vw, 42px); }
 }
 @media (min-width: 1025px) and (max-width: 1279px) { .l-story-ph img { object-position: 58% 35%; } }
