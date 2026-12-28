@@ -154,3 +154,13 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 .sm-dots button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--color-text); background: transparent; }
 .sm-dots button[aria-current="true"]::before { background: var(--color-text); }
 .sm-arrow:focus-visible, .sm-dots button:focus-visible, .sm-track:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/* Ingredients (Scalp Balance): the four ingredients in one row, each with a small photo. */
+.science.ing-row { display: block; }
+.ing-row .sci-list { max-width: none; margin-top: 40px; border-top: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.ing-row .sci-list li { display: block; padding: 0; border-bottom: 0; }
+.ing-row .sci-list img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: #E1CFC3; }
+.ing-row .sci-list b { display: block; margin-top: 16px; }
+.ing-row .sci-list span { display: block; margin-top: 6px; }
+@media (max-width: 860px) { .ing-row .sci-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } }
+.ing-row .sci-more { margin-top: 28px; }
