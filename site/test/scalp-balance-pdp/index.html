@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="pdp.css?v=20261226">
 <link rel="stylesheet" href="../type.css?v=20261226">
-<link rel="stylesheet" href="../pdp-theme.css?v=20270133">
+<link rel="stylesheet" href="../pdp-theme.css?v=20270135">
 </head>
 <body>
 
@@ -128,7 +128,18 @@
       </ul>
       <a class="sci-more" href="#full-list">View full ingredient list</a>
     </div>
-    <figure class="science-media"><img src="../../assets/landing/ingredient-leaf.webp?v=3" alt="A serrated green leaf on a soft beige background" loading="lazy"></figure>
+    <figure class="science-media sm-carousel" role="group" aria-roledescription="carousel" aria-label="Ingredient photos">
+      <div class="sm-track" tabindex="0">
+        <div class="sm-slide" role="group" aria-roledescription="slide" aria-label="1 of 2"><img src="../../assets/landing/ingredient-charcoal.webp" alt="A length of black charcoal on a soft beige background" loading="lazy"></div>
+        <div class="sm-slide" role="group" aria-roledescription="slide" aria-label="2 of 2"><img src="../../assets/landing/ingredient-leaf.webp?v=3" alt="A serrated green leaf on a soft beige background" loading="lazy"></div>
+      </div>
+      <button type="button" class="sm-arrow sm-prev" aria-label="Previous photo"></button>
+      <button type="button" class="sm-arrow sm-next" aria-label="Next photo"></button>
+      <div class="sm-dots">
+        <button type="button" aria-label="Show photo 1" aria-current="true"></button>
+        <button type="button" aria-label="Show photo 2" aria-current="false"></button>
+      </div>
+    </figure>
   </section>
 
   <!-- Placeholder lifestyle photo (from the conditioner page). Swap for a dedicated scalp-care image when available. -->
@@ -244,6 +255,31 @@
   })();
 </script>
 <script>
+  // Ingredient photo carousel: swipe or scroll, arrows, dots
+  document.querySelectorAll('.sm-carousel').forEach(function (c) {
+    var track = c.querySelector('.sm-track'), slides = c.querySelectorAll('.sm-slide');
+    var dots = c.querySelectorAll('.sm-dots button'), prev = c.querySelector('.sm-prev'), next = c.querySelector('.sm-next');
+    function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    }
+    function sync() {
+      var i = idx();
+      dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    }
+    prev.addEventListener('click', function () { go(idx() - 1); });
+    next.addEventListener('click', function () { go(idx() + 1); });
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
+    track.addEventListener('scroll', sync, { passive: true });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
+    });
+    window.addEventListener('resize', sync);
+    sync();
+  });
   document.querySelectorAll('.sci-more').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var d = document.getElementById('full-list');
