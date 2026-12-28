@@ -270,6 +270,10 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-card .title { margin-top: 6px; }
 .l-card p.d { flex: none; max-width: none; margin-top: 8px; }
 .l-card .go-card { margin-top: 4px; }
+.l-card p.d-lead { font-weight: 500; }
+.l-card p.d-lead + p.d { margin-top: 4px; }
+.l-card .size { margin-top: 12px; font-size: var(--fs-label); letter-spacing: .01em; color: var(--color-text-soft); }
+.l-card .size + .go-card { margin-top: 12px; }
 
 
 /* Customer quote: 36px (28px on mobile so it doesn't wrap into a tall column). */
