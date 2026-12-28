@@ -129,3 +129,6 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 
 /* The experience paragraphs ("It starts with a silky charcoal cream…"): 520px wide. */
 .exp-copy > p { max-width: 520px; }
+
+/* Experience photo: square (1:1). */
+.exp-media { aspect-ratio: 1 / 1; }
