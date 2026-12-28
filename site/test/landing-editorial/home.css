@@ -124,7 +124,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-card .ph img { object-position: 50% 50%; }
 /* Closing photo: keep both bottles in the wide, shallow band */
 .l-cta-ph { height: clamp(297px, 51.5vh, 574px); } /* tablet and phone */
-@media (min-width: 861px) { .l-cta-ph { height: 600px; } }
+@media (min-width: 861px) { .l-cta-ph { height: 580px; } }
 .l-cta-ph img { object-position: 85% 62%; } /* keeps both bottles in frame when the banner is narrower than the photo */
 .l-card .meta { display: flex; flex-direction: column; align-items: stretch; flex: 1; padding-top: 24px; }
 .l-card .num { font-size: var(--fs-label); letter-spacing: .01em; color: var(--color-text-soft); }
