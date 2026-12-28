@@ -132,3 +132,8 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 
 /* Experience photo: square (1:1). */
 .exp-media { aspect-ratio: 1 / 1; }
+
+/* Page rhythm: every section has 96px of padding above and below, and no extra outside margins. */
+.product { padding-bottom: 96px; }
+.experience, .science, .routine, .reviews, .faq { margin-top: 0; margin-bottom: 0; padding-top: 96px; padding-bottom: 96px; }
+.site-footer { margin-top: 0; }
