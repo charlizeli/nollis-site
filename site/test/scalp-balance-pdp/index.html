@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="pdp.css?v=20261226">
 <link rel="stylesheet" href="../type.css?v=20261226">
-<link rel="stylesheet" href="../pdp-theme.css?v=20270135">
+<link rel="stylesheet" href="../pdp-theme.css?v=20270136">
 </head>
 <body>
 
@@ -257,30 +257,38 @@
   })();
 </script>
 <script>
-  // Ingredient photo carousel: swipe or scroll, arrows, dots
+  // Ingredient photo carousel: endless loop. Swipe or scroll, arrows, dots, arrow keys.
   document.querySelectorAll('.sm-carousel').forEach(function (c) {
     var track = c.querySelector('.sm-track'), slides = c.querySelectorAll('.sm-slide');
     var dots = c.querySelectorAll('.sm-dots button'), prev = c.querySelector('.sm-prev'), next = c.querySelector('.sm-next');
-    function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
-    function go(i) {
-      i = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
-    }
-    function sync() {
-      var i = idx();
-      dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
-      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
-    }
-    prev.addEventListener('click', function () { go(idx() - 1); });
-    next.addEventListener('click', function () { go(idx() + 1); });
-    dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
-    track.addEventListener('scroll', sync, { passive: true });
+    var n = slides.length, settle;
+    // Loop: a copy of the last slide goes before the first, a copy of the first after the last.
+    // Reaching a copy quietly jumps to the real slide, so the carousel never ends.
+    function copy(s) { var k = s.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.removeAttribute('aria-label'); return k; }
+    track.insertBefore(copy(slides[n - 1]), slides[0]);
+    track.appendChild(copy(slides[0]));
+    function W() { return track.clientWidth; }
+    function raw() { return Math.round(track.scrollLeft / W()); }           // 0 and n+1 are the copies
+    function idx() { return ((raw() - 1) % n + n) % n; }                    // real slide, 0 to n-1
+    function jump(r) { track.scrollTo({ left: r * W(), behavior: 'instant' }); }
+    function go(r) { track.scrollTo({ left: r * W(), behavior: 'smooth' }); } // r is the raw position
+    function sync() { var i = idx(); dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
+    prev.addEventListener('click', function () { go(raw() - 1); });
+    next.addEventListener('click', function () { go(raw() + 1); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k + 1); }); });
+    track.addEventListener('scroll', function () {
+      sync();
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        if (raw() === 0) jump(n); else if (raw() === n + 1) jump(1);
+      }, 120);
+    }, { passive: true });
     track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(raw() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(raw() - 1); }
     });
-    window.addEventListener('resize', sync);
-    sync();
+    window.addEventListener('resize', function () { jump(idx() + 1); });
+    jump(1); sync();
   });
   document.querySelectorAll('.sci-more').forEach(function (a) {
     a.addEventListener('click', function (e) {
