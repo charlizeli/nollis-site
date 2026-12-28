@@ -261,6 +261,8 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
   .l-hero-ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(28,36,50,.34) 0%, rgba(28,36,50,.26) 30%, rgba(28,36,50,0) 58%); }
   .l-hero-copy h1, .l-hero-copy .lead { color: var(--color-background); }
   .l-hero-copy h1 em { color: inherit; } /* same oat as the first line; brand blue would vanish on the blue tiles */
+  .l-hero-copy .go-sm { background: var(--color-background); color: var(--color-text); } /* oat button so it stands out on the blue tiles */
+  .l-hero-copy .go-sm:hover { background: var(--color-background); opacity: .88; }
 }
 
 /* Product cards: tighter spacing between the label, title, description and link. */
