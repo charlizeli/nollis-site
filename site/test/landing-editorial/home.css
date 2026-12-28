@@ -241,7 +241,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 /* Hero: taller, with the headline set on the left of the photo (tablet and mobile stack it underneath). */
 .l-hero { position: relative; }
 @media (min-width: 861px) {
-  .l-hero-ph { height: clamp(576px, 93.9vh, 982px); }
+  .l-hero-ph { height: clamp(461px, 75.1vh, 786px); } /* 20% shorter than the previous 576 / 93.9vh / 982 */
   .l-hero-ph img { object-position: 0% 50%; }
   .l-hero-copy { position: absolute; inset: 0; left: 0; right: 0; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; }
   .l-hero-copy h1 { white-space: normal; }
@@ -250,6 +250,17 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 }
 @media (min-width: 861px) and (max-width: 1100px) { .l-hero-copy .lead { max-width: 30em; } }
 @media (min-width: 1280px) { .l-hero-ph img { object-position: 50% 50%; } }
+
+/* Hero: blue-tile photo. The subject and bottles sit on the right, so keep the crop anchored right; the headline sits on the
+   darker tiled wall on the left, so it turns oat, with a soft shade behind it for contrast. */
+.l-hero-ph img { object-position: 100% 50%; }
+@media (max-width: 640px) { .l-hero-ph img { object-position: 60% 50%; } }
+@media (min-width: 861px) {
+  .l-hero-ph { position: relative; }
+  .l-hero-ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(28,36,50,.34) 0%, rgba(28,36,50,.26) 30%, rgba(28,36,50,0) 58%); }
+  .l-hero-copy h1, .l-hero-copy .lead { color: var(--color-background); }
+  .l-hero-copy h1 em { color: rgba(245,242,236,.74); } /* brand blue would vanish on the blue tiles */
+}
 
 /* Product cards: tighter spacing between the label, title, description and link. */
 .l-card .meta { padding-top: 18px; }
