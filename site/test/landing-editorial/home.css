@@ -312,6 +312,11 @@ h2.l-statement, .l-feel-copy h2, .l-range-head h2, .how .copy h2, .l-story .l-st
 .l-phil-wide { aspect-ratio: 16 / 9; margin-top: 24px; }
 .l-phil-side h2 { font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -.03em; color: var(--color-text); }
 .l-phil-side p { margin-top: 16px; font-size: var(--fs-intro); line-height: 1.55; color: var(--color-text); }
+@media (min-width: 861px) { /* tall photo on the right, text and wide photo on the left */
+  .l-phil-grid { grid-template-columns: 57fr 43fr; }
+  .l-phil-tall { grid-column: 2; grid-row: 1; }
+  .l-phil-side { grid-column: 1; grid-row: 1; }
+}
 @media (max-width: 860px) {
   .l-phil-grid { grid-template-columns: 1fr; gap: 32px; }
   .l-phil-tall { aspect-ratio: 4 / 5; }
