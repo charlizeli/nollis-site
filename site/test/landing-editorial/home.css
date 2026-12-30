@@ -134,7 +134,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-card p.d { flex: 1; max-width: 32em; margin-top: 20px; font-size: var(--fs-body); line-height: 1.6; color: var(--color-text); }
 
 /* 5. Routine: on the 12-column grid (6 + 5) */
-.how { margin-top: var(--sec); }
+.how { margin-top: calc(var(--sec) * 2); } /* extra breathing room after the philosophy section */
 .how .media { grid-column: 1 / span 6; }
 .how .media .ph { aspect-ratio: 1 / 1; }
 .how .copy { grid-column: 8 / span 5; padding-right: 0; }
