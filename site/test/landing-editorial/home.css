@@ -134,7 +134,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-card p.d { flex: 1; max-width: 32em; margin-top: 20px; font-size: var(--fs-body); line-height: 1.6; color: var(--color-text); }
 
 /* 5. Routine: on the 12-column grid (6 + 5) */
-.how { margin-top: var(--sec); }
+.how { margin-top: calc(var(--sec) * 2); } /* extra breathing room after the philosophy section */
 .how .media { grid-column: 1 / span 6; }
 .how .media .ph { aspect-ratio: 1 / 1; }
 .how .copy { grid-column: 8 / span 5; padding-right: 0; }
@@ -281,9 +281,6 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 
 /* Closing line of the philosophy section: set as a larger display line instead of small body text. */
 .l-summary { max-width: 24em; font-family: var(--font-display); font-weight: 500; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.3; letter-spacing: -.02em; }
-/* Short line under the statement */
-.l-summary-sub { max-width: 30em; margin: 8px auto 0; text-align: center; font-size: var(--fs-intro); line-height: 1.5; color: var(--color-text); text-wrap: balance; }
-@media (max-width: 640px) { .l-summary-sub br { display: none; } } /* let it wrap evenly on phones */
 
 /* "That's the feeling we're after." uses the same font as the paragraph above it. */
 .l-feel-copy p.end { font-family: var(--font-body); font-weight: 400; }
@@ -306,3 +303,22 @@ h2.l-statement, .l-feel-copy h2, .l-range-head h2, .how .copy h2, .l-story .l-st
 
 /* Hero supporting line: 18px. */
 .l-hero-copy .lead { font-size: 18px; }
+
+/* Philosophy: tall scalp photo on the left; headline, copy and a wide lengths photo on the right. */
+.l-phil-label { margin: 0 0 16px; font-size: var(--fs-label); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-soft); }
+.l-phil-grid { display: grid; grid-template-columns: 43fr 57fr; gap: var(--gutter); align-items: center; }
+.l-phil-tall, .l-phil-wide { margin: 0; }
+.l-phil-tall { aspect-ratio: 3 / 4; }
+.l-phil-wide { aspect-ratio: 16 / 9; margin-top: 24px; }
+.l-phil-side h2 { font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -.03em; color: var(--color-text); }
+.l-phil-side p { margin-top: 16px; font-size: var(--fs-intro); line-height: 1.55; color: var(--color-text); }
+@media (min-width: 861px) { /* tall photo on the right, text and wide photo on the left */
+  .l-phil-grid { grid-template-columns: 57fr 43fr; }
+  .l-phil-tall { grid-column: 2; grid-row: 1; }
+  .l-phil-side { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 860px) {
+  .l-phil-grid { grid-template-columns: 1fr; gap: 32px; }
+  .l-phil-tall { aspect-ratio: 4 / 5; }
+  .l-phil-side p br { display: none; }
+}
