@@ -305,7 +305,6 @@ h2.l-statement, .l-feel-copy h2, .l-range-head h2, .how .copy h2, .l-story .l-st
 .l-hero-copy .lead { font-size: 18px; }
 
 /* Philosophy: tall scalp photo on the left; headline, copy and a wide lengths photo on the right. */
-.l-phil { padding-top: clamp(32px, 4.5vw, 64px); padding-bottom: clamp(32px, 4.5vw, 64px); }
 .l-phil-label { margin: 0 0 16px; font-size: var(--fs-label); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-soft); }
 .l-phil-grid { display: grid; grid-template-columns: 43fr 57fr; gap: var(--gutter); align-items: center; }
 .l-phil-tall, .l-phil-wide { margin: 0; }
