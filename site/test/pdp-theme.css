@@ -164,3 +164,7 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 .ing-row .sci-list span { display: block; margin-top: 6px; }
 @media (max-width: 860px) { .ing-row .sci-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } }
 .ing-row .sci-more { margin-top: 28px; }
+
+/* Key ingredients: two true columns, the name column as wide as the longest name. */
+.ing:not(.stack) { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 20px; row-gap: 12px; }
+.ing:not(.stack) li { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: 0; }
