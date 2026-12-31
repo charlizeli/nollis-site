@@ -164,3 +164,25 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 .ing-row .sci-list span { display: block; margin-top: 6px; }
 @media (max-width: 860px) { .ing-row .sci-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } }
 .ing-row .sci-more { margin-top: 28px; }
+
+/* Key ingredients: two true columns, the name column as wide as the longest name. */
+.ing:not(.stack) { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 20px; row-gap: 12px; }
+.ing:not(.stack) li { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: 0; }
+
+/* Product hero: type above the name, tagline and three short points. */
+.kind.kind-top { margin: 0 0 6px; }
+.tagline { margin-top: 16px; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-intro); line-height: 1.35; color: var(--color-text); }
+.tagline + .desc { margin-top: 6px; }
+.points { margin-top: 16px; font-size: var(--fs-body); line-height: 1.65; color: var(--color-text); }
+.points li { position: relative; padding-left: 18px; }
+.points li + li { margin-top: 4px; }
+.points li::before { content: ''; position: absolute; left: 2px; top: .65em; width: 5px; height: 5px; border-radius: 50%; background: var(--color-brand); }
+.points + .price-row { margin-top: 24px; }
+.points + .price-row + .btn { margin-top: 16px; }
+
+/* Section below the hero: a heading and three short points divided by hairlines. */
+.exp-copy h2 { text-wrap: balance; }
+.exp-points { margin-top: 32px; max-width: 520px; border-top: 1px solid var(--line); }
+.exp-points > div { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.exp-points h3 { font-size: 20px; line-height: 1.35; letter-spacing: -.01em; }
+.exp-points p { margin-top: 6px; font-size: var(--fs-body); line-height: 1.65; color: var(--color-text); }
