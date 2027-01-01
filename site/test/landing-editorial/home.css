@@ -92,7 +92,7 @@ h1 em, h2 em, blockquote em { font-family: inherit; font-style: normal; font-wei
 .l-hero-copy .go-sm { margin-top: 28px; height: 48px; }
 
 /* 2. Scalp and lengths: centred heading, two identical images on one top edge, aligned captions */
-.l-phil { margin-top: var(--sec); }
+.l-phil { margin-top: calc(var(--sec) * 1.5); } /* extra air after the products */
 .l-statement { max-width: 17em; margin: 0 auto; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
 .l-duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); max-width: 1080px; margin: var(--group) auto 0; align-items: start; }
 .l-duo .a, .l-duo .b { grid-column: auto; margin-top: 0; }
