@@ -187,7 +187,7 @@ h1 em, h2 em { font-family: inherit; font-style: normal; font-weight: inherit; f
 .exp-points h3 { font-size: 20px; line-height: 1.35; letter-spacing: -.01em; }
 .exp-points p { margin-top: 6px; font-size: var(--fs-body); line-height: 1.65; color: var(--color-text); }
 
-/* Narrow banner near the end: cropped to the sea and the breaking wave */
-.band.band-sea { aspect-ratio: 3.6 / 1; }
-.band.band-sea img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; }
+/* Narrow banner near the end: the photo's own proportions on desktop */
+.band.band-sea { aspect-ratio: 2000 / 572; }
+.band.band-sea img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 @media (max-width: 900px) { .band.band-sea { aspect-ratio: 2 / 1; } }
